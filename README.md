@@ -187,9 +187,9 @@ Every repository on this account, grouped by what it's for, with eight months of
 ### 📈 GitHub stats
 
 <p align="center">
-  <img alt="Commits" src="https://img.shields.io/badge/Commits-3,283+-1a1a2e?style=for-the-badge&logo=git&logoColor=white"/>
+  <img alt="Commits" src="https://img.shields.io/badge/Commits-3,285+-1a1a2e?style=for-the-badge&logo=git&logoColor=white"/>
   &nbsp;
-  <img alt="PRs" src="https://img.shields.io/badge/Pull_Requests-820+-0969da?style=for-the-badge&logo=github&logoColor=white"/>
+  <img alt="PRs" src="https://img.shields.io/badge/Pull_Requests-821+-0969da?style=for-the-badge&logo=github&logoColor=white"/>
   &nbsp;
   <img alt="Repos" src="https://img.shields.io/badge/Repositories-13-16a34a?style=for-the-badge&logo=github&logoColor=white"/>
 </p>

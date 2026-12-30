@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#2d3142">
   <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.replace('no-js', 'js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -67,7 +68,7 @@
     .lval { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-muted); text-align: right; }
     .card .foot { font-family: var(--font-mono); font-size: 0.66rem; color: var(--color-soft); margin-top: 0.8rem; }
     .family { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
-    .family div { border: 1px solid var(--color-rule); border-radius: 4px; padding: 0.7rem 0.75rem; }
+    .family a { display: block; text-decoration: none; border: 1px solid var(--color-rule); border-radius: 4px; padding: 0.7rem 0.75rem; }
     .family .d { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-link); margin-bottom: 0.3rem; }
     .family .t { font-size: 0.76rem; color: var(--color-muted); line-height: 1.45; }
     .theme-link { margin-left: 1rem; color: var(--color-link); text-decoration: none; border: 1px solid var(--color-rule); border-radius: 3px; padding: 0.15rem 0.45rem; }
@@ -79,6 +80,93 @@
       .kpi:nth-child(4) { border-left: none; padding-left: 0; }
       .fig-head { flex-direction: column; } .fig-head p { text-align: left; }
     }
+
+    /* ---------- interactive layer ---------- */
+    .toolbar { display: none; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.9rem 0 0.4rem; }
+    .js .toolbar { display: flex; }
+    .chip { font: 500 0.72rem/1 var(--font-sans); letter-spacing: 0.02em; color: var(--color-muted); background: transparent;
+      border: 1px solid var(--color-rule); border-radius: 999px; padding: 0.42rem 0.8rem; cursor: pointer;
+      transition: color .2s, background-color .2s, border-color .2s, transform .2s; }
+    .chip:hover { border-color: var(--color-ink); color: var(--color-ink); }
+    .chip:active { transform: scale(0.97); }
+    .chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+    .chip:focus-visible, .family a:focus-visible, .theme-link:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
+    .toolbar .hint { margin-left: auto; font-size: 0.72rem; font-style: italic; color: var(--color-soft); }
+    .toolbar .tlabel { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-right: 0.3rem; }
+
+    svg .repo, svg .hrow, svg .hcell, svg .hval { transition: opacity .3s ease; }
+    svg .hval, svg .hrow .hl-bg { pointer-events: none; }
+    .js svg .repo { cursor: pointer; }
+    svg .repo .hit { transition: fill .2s ease; }
+    svg .repo:hover .hit, svg .repo.on .hit { fill: rgba(245,245,245,0.05); }
+    svg .repo.pinned .hit { fill: rgba(245,245,245,0.07); stroke: #f5f5f5; stroke-width: 1; }
+    svg .dim { opacity: 0.16; }
+    svg .hrow .hl-bg { opacity: 0; transition: opacity .25s ease; }
+    svg .hrow.on .hl-bg { opacity: 1; }
+    svg .hrow { transition: opacity .3s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+    svg.xh .hcell:not(.x), svg.xh .hval:not(.x) { opacity: 0.28; }
+    svg .hcell.cur { stroke: #f5f5f5; stroke-width: 1.5; }
+    .js svg .hcell, .js svg .mhit { cursor: crosshair; }
+    svg .mbar { transition: fill-opacity .2s ease; }
+    svg .mbar.on { fill-opacity: 0.8; }
+
+    .card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px -18px rgba(0,0,0,0.35); }
+    .ltrack span { transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+    .lbar:hover .lname { color: var(--color-accent); }
+    .family a { transition: border-color .25s ease, transform .25s ease, background-color .25s ease; }
+    .family a:hover { border-color: var(--color-link); transform: translateY(-2px); background: var(--color-accent-tint); }
+    .family .arrow { display: inline-block; opacity: 0; transform: translate(-3px, 2px); transition: opacity .25s, transform .25s; }
+    .family a:hover .arrow { opacity: 1; transform: none; }
+
+    .tip { position: fixed; z-index: 10; pointer-events: none; width: 300px; background: #393e53; color: var(--color-ink);
+      border: 1px solid rgba(245,245,245,0.18); border-radius: 8px; padding: 0.95rem 1rem 0.85rem;
+      box-shadow: 0 24px 48px -24px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.06);
+      font-size: 0.78rem; line-height: 1.45; opacity: 0; transform: translateY(4px) scale(0.98); transition: opacity .16s ease, transform .16s ease; }
+    .tip.show { opacity: 1; transform: none; }
+    .tip.pinned { pointer-events: auto; border-color: #f5f5f5; }
+    .tip .t-eye { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); display: flex; justify-content: space-between; gap: 0.5rem; }
+    .tip h4 { font-size: 1.05rem; font-weight: 600; margin: 0.25rem 0 0.1rem; letter-spacing: -0.01em; }
+    .tip h4.focal { color: var(--color-accent); }
+    .tip .t-desc { color: var(--color-muted); }
+    .tip .t-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0.7rem 0; padding: 0.6rem 0; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+    .tip .t-stats b { display: block; font-size: 1.15rem; font-weight: 500; line-height: 1.1; }
+    .tip .t-stats span { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+    .tip .spark { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 0.2rem 0 0.15rem; }
+    .tip .spark i { flex: 1; background: rgba(245,245,245,0.55); border-radius: 2px 2px 0 0; min-height: 2px; transition: height .4s cubic-bezier(.2,.8,.2,1); }
+    .tip .spark i.max { background: var(--color-accent); }
+    .tip .spark-l { display: flex; justify-content: space-between; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--color-soft); }
+    .tip .t-meta { margin-top: 0.55rem; color: var(--color-soft); font-size: 0.72rem; }
+    .tip .t-tags { display: flex; gap: 0.3rem; }
+    .tip .tag { font-size: 0.58rem; letter-spacing: 0.08em; padding: 0.12rem 0.35rem; border-radius: 3px; border: 1px solid rgba(245,245,245,0.25); }
+    .tip .tag.live { background: #739fdf; border-color: #739fdf; color: #111111; }
+    .tip a { color: var(--color-link); font-weight: 500; text-decoration: none; }
+    .tip a:hover { text-decoration: underline; }
+    .tip .t-big { font-size: 1.6rem; font-weight: 500; line-height: 1; margin: 0.35rem 0 0.2rem; }
+    .tip .t-bar { height: 5px; border-radius: 3px; background: rgba(245,245,245,0.08); margin: 0.45rem 0 0.2rem; overflow: hidden; }
+    .tip .t-bar i { display: block; height: 100%; background: var(--color-accent); border-radius: 3px; }
+
+    /* entrance motion: only with JS and without reduced-motion; a failsafe shows everything after 3s */
+    @keyframes failsafe { to { opacity: 1; transform: none; } }
+    .anim .reveal { transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+    .anim .reveal:not(.in) { opacity: 0; transform: translateY(18px); }
+    .anim:not(.ready) .reveal:not(.in) { animation: failsafe .01s 3s forwards; }
+    .anim .reveal:not(.in) .ltrack span { width: 0 !important; }
+    .anim svg .grow { transform-box: fill-box; transform-origin: left center; transition: transform 1.1s cubic-bezier(.2,.8,.2,1) .25s; }
+    .anim .reveal:not(.in) svg .grow { transform: scaleX(0); }
+    .anim svg .grow-up { transform-box: fill-box; transform-origin: center bottom; transition: transform .9s cubic-bezier(.2,.8,.2,1) .2s, fill-opacity .2s; }
+    .anim .reveal:not(.in) svg .grow-up { transform: scaleY(0); }
+    .anim svg .hcell, .anim svg .hval { transition: opacity .6s ease var(--d, 0ms); }
+    .anim .reveal:not(.in) svg .hcell, .anim .reveal:not(.in) svg .hval { opacity: 0; }
+    .anim .settled svg .hcell, .anim .settled svg .hval { transition: opacity .2s ease; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+    @media (hover: none) { .toolbar .hint { display: none; } }
+    .cards > * { min-width: 0; }
+    @media (max-width: 900px) { .family { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .family { grid-template-columns: 1fr; } .stats {grid-template-columns: repeat(2, 1fr); row-gap: 0.8rem; } .stats div:nth-child(3) { border-left: none; padding-left: 0; } .kpi .num { font-size: 2rem; } }
+    @media (max-width: 640px) { .tip { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; max-height: 70vh; overflow-y: auto; } }
+    @media print { .toolbar, .tip { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -92,22 +180,23 @@
     <p class="subtitle">Everything on the account, grouped by what it's for: <strong>five live websites</strong>, a small <strong>education and publishing business</strong>, products <strong>in development</strong> and <strong>career</strong> repos, with eight months of commit history.</p>
   </header>
 
-  <section class="kpis" aria-label="Headline numbers">
-    <div class="kpi"><p class="eyebrow">Repositories</p><p class="num">13</p><p class="note">3 public · 10 private</p></div>
-    <div class="kpi"><p class="eyebrow">Commits</p><p class="num">3,283</p><p class="note">default branches</p></div>
-    <div class="kpi"><p class="eyebrow">Pull requests</p><p class="num">820</p><p class="note">opened, all states</p></div>
-    <div class="kpi"><p class="eyebrow">Releases</p><p class="num">122</p><p class="note">across 7 repos</p></div>
-    <div class="kpi"><p class="eyebrow">Live sites</p><p class="num accent">5</p><p class="note">all on Cloudflare</p></div>
-    <div class="kpi"><p class="eyebrow">Active months</p><p class="num">8</p><p class="note">May 2026 → Dec 2026</p></div>
+  <section class="kpis reveal" aria-label="Headline numbers">
+    <div class="kpi"><p class="eyebrow">Repositories</p><p class="num" data-count="13">13</p><p class="note">3 public · 10 private</p></div>
+    <div class="kpi"><p class="eyebrow">Commits</p><p class="num" data-count="3285">3,285</p><p class="note">default branches</p></div>
+    <div class="kpi"><p class="eyebrow">Pull requests</p><p class="num" data-count="821">821</p><p class="note">opened, all states</p></div>
+    <div class="kpi"><p class="eyebrow">Releases</p><p class="num" data-count="122">122</p><p class="note">across 7 repos</p></div>
+    <div class="kpi"><p class="eyebrow">Live sites</p><p class="num accent" data-count="5">5</p><p class="note">all on Cloudflare</p></div>
+    <div class="kpi"><p class="eyebrow">Active months</p><p class="num" data-count="8">8</p><p class="note">May 2026 → Dec 2026</p></div>
   </section>
 
-  <section class="figure">
+  <section class="figure reveal">
     <div class="fig-head">
       <h2><span class="fig-no">FIG. 1</span>The portfolio map</h2>
       <p>Track Your App alone accounts for 62% of all commits.</p>
     </div>
+    <div class="toolbar" role="group" aria-label="Filter repositories"><button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="live" aria-pressed="false">Live</button><button type="button" class="chip" data-filter="public" aria-pressed="false">Public</button><button type="button" class="chip" data-filter="private" aria-pressed="false">Private</button><button type="button" class="chip" data-filter="g:LIVE" aria-pressed="false">Live websites</button><button type="button" class="chip" data-filter="g:BIZ" aria-pressed="false">Ezzi Clarity</button><button type="button" class="chip" data-filter="g:WIP" aria-pressed="false">In development</button><button type="button" class="chip" data-filter="g:ME" aria-pressed="false">Career &amp; profile</button><span class="hint">Hover a repo for details · click to spotlight it</span></div>
     <div class="diagram-container">
-      <svg class="diagram" viewBox="0 0 1280 636" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="portfolio-map-dark-title portfolio-map-dark-desc">
+      <svg class="diagram" id="map" viewBox="0 0 1280 636" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="portfolio-map-dark-title portfolio-map-dark-desc">
         <title id="portfolio-map-dark-title">vijaybpanangi's GitHub portfolio map</title>
         <desc id="portfolio-map-dark-desc">All 13 repositories on the vijaybpanangi account in four groups (live websites, Ezzi Clarity, in development, career &amp; profile), each with its purpose, stack, visibility, commit and pull request counts, latest release and last push date.</desc>
         <rect width="100%" height="100%" fill="#2d3142"/>
@@ -122,7 +211,7 @@
         <text x="530.0" y="57" fill="#f5f5f5" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">GITHUB</text>
         <text x="640" y="70" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="middle">@vijaybpanangi</text>
         <text x="640" y="84" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">Vijay Panangipally · Toronto</text>
-        <text x="640" y="96" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">13 repos · 3,283 commits · 820 PRs</text>
+        <text x="640" y="96" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">13 repos · 3,285 commits · 821 PRs</text>
         <g id="group-live">
         <rect x="40" y="168" width="276" height="368" rx="6" fill="#2d3142"/>
         <rect x="40" y="168" width="276" height="368" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
@@ -134,6 +223,8 @@
         <text x="56" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">cloudflare workers · d1</text>
         <text x="300" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="end">83% of all work</text>
         <line x1="56" y1="240" x2="300" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <g class="repo" data-repo="trackyourapp">
+        <rect class="hit" x="44" y="242" width="268" height="68" rx="4" fill="transparent"/>
         <rect x="46" y="244" width="264" height="64" rx="4" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1"/>
         <circle cx="50" cy="254" r="2.5" fill="#739fdf"/>
         <text x="56" y="258" fill="#f08a59" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">trackyourapp</text>
@@ -145,10 +236,13 @@
         <text x="56" y="286" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Next.js 16 · D1 · Auth.js · SwiftUI</text>
         <text x="300" y="286" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">v8.144</text>
         <rect x="56" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="56" y="296" width="72" height="4" rx="2" fill="#f08a59" fill-opacity="1"/>
+        <rect class="grow" x="56" y="296" width="72" height="4" rx="2" fill="#f08a59" fill-opacity="1"/>
         <text x="136" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">2,050 commits · 455 PRs</text>
         <text x="300" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 29</text>
+        </g>
         <line x1="56" y1="312" x2="300" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="canadiantobe">
+        <rect class="hit" x="44" y="314" width="268" height="68" rx="4" fill="transparent"/>
         <circle cx="50" cy="326" r="2.5" fill="#739fdf"/>
         <text x="56" y="330" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">canadiantobe</text>
         <rect x="256" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
@@ -159,10 +253,13 @@
         <text x="56" y="358" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Workers · D1 · Stripe · D3</text>
         <text x="300" y="358" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">v1.1.0</text>
         <rect x="56" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="56" y="368" width="35" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="56" y="368" width="35" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="136" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">498 commits · 98 PRs</text>
         <text x="300" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 6</text>
+        </g>
         <line x1="56" y1="384" x2="300" y2="384" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="awonderfullife">
+        <rect class="hit" x="44" y="386" width="268" height="68" rx="4" fill="transparent"/>
         <text x="56" y="402" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">awonderfullife</text>
         <rect x="256" y="392" width="44" height="12" rx="2" fill="transparent" stroke="rgba(115,159,223,0.60)" stroke-width="0.8"/>
         <text x="278.0" y="401" fill="#739fdf" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PUBLIC</text>
@@ -172,10 +269,13 @@
         <text x="56" y="430" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Eleventy 3 · Workers · Pagefind</text>
         <text x="300" y="430" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">v3.7.0</text>
         <rect x="56" y="440" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="56" y="440" width="18" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="56" y="440" width="18" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="136" y="445" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">133 commits · 69 PRs</text>
         <text x="300" y="445" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Nov 9</text>
+        </g>
         <line x1="56" y1="456" x2="300" y2="456" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="helpnearby">
+        <rect class="hit" x="44" y="458" width="268" height="68" rx="4" fill="transparent"/>
         <circle cx="50" cy="470" r="2.5" fill="#739fdf"/>
         <text x="56" y="474" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">helpnearby</text>
         <rect x="256" y="464" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
@@ -186,9 +286,10 @@
         <text x="56" y="502" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Static generator · EN / FR</text>
         <text x="300" y="502" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">v1.6.0</text>
         <rect x="56" y="512" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="56" y="512" width="10" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="56" y="512" width="10" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="136" y="517" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">39 commits · 38 PRs</text>
         <text x="300" y="517" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 7</text>
+        </g>
         </g>
         <g id="group-biz">
         <rect x="348" y="168" width="276" height="368" rx="6" fill="#2d3142"/>
@@ -201,6 +302,8 @@
         <text x="364" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">consulting + publishing</text>
         <text x="608" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="end">10% of all work</text>
         <line x1="364" y1="240" x2="608" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <g class="repo" data-repo="ezziclarity">
+        <rect class="hit" x="352" y="242" width="268" height="68" rx="4" fill="transparent"/>
         <circle cx="358" cy="254" r="2.5" fill="#739fdf"/>
         <text x="364" y="258" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">ezziclarity</text>
         <rect x="564" y="248" width="44" height="12" rx="2" fill="transparent" stroke="rgba(115,159,223,0.60)" stroke-width="0.8"/>
@@ -211,20 +314,26 @@
         <text x="364" y="286" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">HTML · CSS · Cloudflare Pages</text>
         <text x="608" y="286" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">v3.9.8</text>
         <rect x="364" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="364" y="296" width="17" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="364" y="296" width="17" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="444" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">120 commits · 33 PRs</text>
         <text x="608" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 6</text>
+        </g>
         <line x1="364" y1="312" x2="608" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="ezzi-bookshelf">
+        <rect class="hit" x="352" y="314" width="268" height="68" rx="4" fill="transparent"/>
         <text x="364" y="330" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">ezzi-bookshelf</text>
         <rect x="564" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
         <text x="586.0" y="329" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
         <text x="364" y="344" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Children's books · 3 live on KDP</text>
         <text x="364" y="358" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Python pipeline · 7 titles</text>
         <rect x="364" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="364" y="368" width="15" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="364" y="368" width="15" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="444" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">89 commits · 27 PRs</text>
         <text x="608" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Aug 26</text>
+        </g>
         <line x1="364" y1="384" x2="608" y2="384" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="ezzi-clarity-os">
+        <rect class="hit" x="352" y="386" width="268" height="68" rx="4" fill="transparent"/>
         <text x="364" y="402" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">ezzi-clarity-os</text>
         <rect x="564" y="392" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
         <text x="586.0" y="401" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
@@ -232,19 +341,23 @@
         <text x="364" y="430" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Markdown · policies · standards</text>
         <text x="608" y="430" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">v1.0.0</text>
         <rect x="364" y="440" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="364" y="440" width="15" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="364" y="440" width="15" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="444" y="445" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">88 commits · 28 PRs</text>
         <text x="608" y="445" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Aug 4</text>
+        </g>
         <line x1="364" y1="456" x2="608" y2="456" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="ezzi-clarity">
+        <rect class="hit" x="352" y="458" width="268" height="68" rx="4" fill="transparent"/>
         <text x="364" y="474" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">ezzi-clarity</text>
         <rect x="564" y="464" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
         <text x="586.0" y="473" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
         <text x="364" y="488" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Business knowledge base</text>
         <text x="364" y="502" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Markdown · strategy · curriculum</text>
         <rect x="364" y="512" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="364" y="512" width="7" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="364" y="512" width="7" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="444" y="517" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">19 commits · 0 PRs</text>
         <text x="608" y="517" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Aug 24</text>
+        </g>
         </g>
         <g id="group-wip">
         <rect x="656" y="168" width="276" height="224" rx="6" fill="#2d3142"/>
@@ -257,16 +370,21 @@
         <text x="672" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">prototype · ios app</text>
         <text x="916" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="end">2% of all work</text>
         <line x1="672" y1="240" x2="916" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <g class="repo" data-repo="sunset-app">
+        <rect class="hit" x="660" y="242" width="268" height="68" rx="4" fill="transparent"/>
         <text x="672" y="258" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">sunset-app</text>
         <rect x="872" y="248" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
         <text x="894.0" y="257" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
         <text x="672" y="272" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Namaz · prayer times + Qibla</text>
         <text x="672" y="286" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Swift · iOS · offline-first</text>
         <rect x="672" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="672" y="296" width="11" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="672" y="296" width="11" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="752" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">44 commits · 3 PRs</text>
         <text x="916" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Jul 21</text>
+        </g>
         <line x1="672" y1="312" x2="916" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="ca-in-mktplc">
+        <rect class="hit" x="660" y="314" width="268" height="68" rx="4" fill="transparent"/>
         <text x="672" y="330" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">ca-in-mktplc</text>
         <rect x="872" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
         <text x="894.0" y="329" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
@@ -274,9 +392,10 @@
         <text x="672" y="358" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Prototype · brief v1.3</text>
         <text x="916" y="358" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">v0.6.6</text>
         <rect x="672" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="672" y="368" width="9" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="672" y="368" width="9" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="752" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">35 commits · 42 PRs</text>
         <text x="916" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 8</text>
+        </g>
         </g>
         <g id="group-me">
         <rect x="964" y="168" width="276" height="296" rx="6" fill="#2d3142"/>
@@ -285,39 +404,48 @@
         <text x="996.0" y="189" fill="#f5f5f5" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">ME</text>
         <text x="1224" y="189" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="end" letter-spacing="0.14em">3 REPOS</text>
         <text x="980" y="212" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">Career &amp; profile</text>
-        <text x="1224" y="212" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="end">168 commits</text>
+        <text x="1224" y="212" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="end">170 commits</text>
         <text x="980" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">personal</text>
         <text x="1224" y="226" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="end">5% of all work</text>
         <line x1="980" y1="240" x2="1224" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <g class="repo" data-repo="vijaybpanangi">
+        <rect class="hit" x="968" y="242" width="268" height="68" rx="4" fill="transparent"/>
         <text x="980" y="258" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">vijaybpanangi</text>
         <rect x="1180" y="248" width="44" height="12" rx="2" fill="transparent" stroke="rgba(115,159,223,0.60)" stroke-width="0.8"/>
         <text x="1202.0" y="257" fill="#739fdf" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PUBLIC</text>
         <text x="980" y="272" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Profile README + stats Action</text>
         <text x="980" y="286" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Markdown · GitHub Actions</text>
         <rect x="980" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="980" y="296" width="16" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
-        <text x="1060" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">99 commits · 5 PRs</text>
+        <rect class="grow" x="980" y="296" width="16" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="1060" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">101 commits · 6 PRs</text>
         <text x="1224" y="301" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 30</text>
+        </g>
         <line x1="980" y1="312" x2="1224" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="ClaudeProjects">
+        <rect class="hit" x="968" y="314" width="268" height="68" rx="4" fill="transparent"/>
         <text x="980" y="330" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">ClaudeProjects</text>
         <rect x="1180" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
         <text x="1202.0" y="329" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
         <text x="980" y="344" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Job-search agent built with Claude</text>
         <text x="980" y="358" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Python · synced from laptop</text>
         <rect x="980" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="980" y="368" width="11" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="980" y="368" width="11" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="1060" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">47 commits · 22 PRs</text>
         <text x="1224" y="373" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 29</text>
+        </g>
         <line x1="980" y1="384" x2="1224" y2="384" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <g class="repo" data-repo="career-portfolio">
+        <rect class="hit" x="968" y="386" width="268" height="68" rx="4" fill="transparent"/>
         <text x="980" y="402" fill="#f5f5f5" font-size="13.2" font-family="'Asap', sans-serif" font-weight="600" text-anchor="start">career-portfolio</text>
         <rect x="1180" y="392" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
         <text x="1202.0" y="401" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
         <text x="980" y="416" fill="#bfc0c0" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Career knowledge base</text>
         <text x="980" y="430" fill="#949eb2" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">Markdown · case studies</text>
         <rect x="980" y="440" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
-        <rect x="980" y="440" width="7" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <rect class="grow" x="980" y="440" width="7" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
         <text x="1060" y="445" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start">22 commits · 0 PRs</text>
         <text x="1224" y="445" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="end">Dec 15</text>
+        </g>
         </g>
         <line x1="40" y1="576" x2="1240" y2="576" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
         <text x="40" y="592" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
@@ -340,340 +468,388 @@
     </div>
   </section>
 
-  <section class="figure">
+  <section class="figure reveal">
     <div class="fig-head">
       <h2><span class="fig-no">FIG. 2</span>Where the commits went</h2>
       <p>Over the last eight months, July 2026 was the busiest month, with 1,007 commits; trackyourapp made 932 of them.</p>
     </div>
+    <div class="toolbar" role="group" aria-label="Order rows"><span class="tlabel">Order</span><button type="button" class="chip" data-order="first" aria-pressed="true">First commit</button><button type="button" class="chip" data-order="commits" aria-pressed="false">Most commits</button><button type="button" class="chip" data-order="recent" aria-pressed="false">Latest push</button><span class="hint">Hover a cell or a month</span></div>
     <div class="diagram-container">
-      <svg class="diagram" viewBox="0 0 1280 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="commit-heatmap-dark-title commit-heatmap-dark-desc">
+      <svg class="diagram" id="heatmap" data-y0="128" data-step="28" viewBox="0 0 1280 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="commit-heatmap-dark-title commit-heatmap-dark-desc">
         <title id="commit-heatmap-dark-title">Commits per repository, last eight months</title>
         <desc id="commit-heatmap-dark-desc">Heatmap of commits on each of the 13 repositories for each month from May 2026 to December 2026, with monthly totals above and all-time repository totals to the right.</desc>
         <rect width="100%" height="100%" fill="#2d3142"/>
-        <rect x="256" y="92" width="52" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mbar grow-up" data-col="2026-05" x="256" y="92" width="52" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mhit" data-col="2026-05" x="232" y="40" width="100" height="82" fill="transparent"/>
         <text x="282.0" y="88" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">110</text>
         <text x="282.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">MAY</text>
-        <rect x="360" y="59" width="52" height="37" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mbar grow-up" data-col="2026-06" x="360" y="59" width="52" height="37" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mhit" data-col="2026-06" x="336" y="40" width="100" height="82" fill="transparent"/>
         <text x="386.0" y="55" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">927</text>
         <text x="386.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">JUN</text>
-        <rect x="464" y="56" width="52" height="40" rx="2" fill="#f5f5f5" fill-opacity="0.62"/>
+        <rect class="mbar grow-up" data-col="2026-07" x="464" y="56" width="52" height="40" rx="2" fill="#f5f5f5" fill-opacity="0.62"/>
+        <rect class="mhit" data-col="2026-07" x="440" y="40" width="100" height="82" fill="transparent"/>
         <text x="490.0" y="52" fill="#f5f5f5" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">1,007</text>
         <text x="490.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">JUL</text>
-        <rect x="568" y="77" width="52" height="19" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mbar grow-up" data-col="2026-08" x="568" y="77" width="52" height="19" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mhit" data-col="2026-08" x="544" y="40" width="100" height="82" fill="transparent"/>
         <text x="594.0" y="73" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">483</text>
         <text x="594.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">AUG</text>
-        <rect x="672" y="85" width="52" height="11" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mbar grow-up" data-col="2026-09" x="672" y="85" width="52" height="11" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mhit" data-col="2026-09" x="648" y="40" width="100" height="82" fill="transparent"/>
         <text x="698.0" y="81" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">285</text>
         <text x="698.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">SEP</text>
-        <rect x="776" y="93" width="52" height="3" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mbar grow-up" data-col="2026-10" x="776" y="93" width="52" height="3" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mhit" data-col="2026-10" x="752" y="40" width="100" height="82" fill="transparent"/>
         <text x="802.0" y="89" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">64</text>
         <text x="802.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">OCT</text>
-        <rect x="880" y="86" width="52" height="10" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mbar grow-up" data-col="2026-11" x="880" y="86" width="52" height="10" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mhit" data-col="2026-11" x="856" y="40" width="100" height="82" fill="transparent"/>
         <text x="906.0" y="82" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">240</text>
         <text x="906.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">NOV</text>
-        <rect x="984" y="89" width="52" height="7" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
-        <text x="1010.0" y="85" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">167</text>
+        <rect class="mbar grow-up" data-col="2026-12" x="984" y="89" width="52" height="7" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <rect class="mhit" data-col="2026-12" x="960" y="40" width="100" height="82" fill="transparent"/>
+        <text x="1010.0" y="85" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="middle">169</text>
         <text x="1010.0" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0.14em">DEC</text>
         <text x="220" y="94" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="end" letter-spacing="0.14em">COMMITS / MONTH</text>
         <line x1="232" y1="96" x2="1060" y2="96" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
         <text x="1088" y="116" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" font-weight="500" text-anchor="start" letter-spacing="0.14em">TOTAL</text>
+        <g class="hrow" data-repo="awonderfullife" data-y="128">
+        <rect class="hl-bg" x="40" y="126" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="144" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">LIVE</text>
         <text x="220" y="144" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">awonderfullife</text>
         <rect x="232" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-05" data-value="26" x="232" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.121)"/>
-        <text x="282.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">26</text>
+        <rect data-row="awonderfullife" data-col="2026-05" data-value="26" class="hcell" style="--d:0ms" x="232" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.121)"/>
+        <text x="282.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-05">26</text>
         <rect x="336" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-06" data-value="84" x="336" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.218)"/>
-        <text x="386.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">84</text>
+        <rect data-row="awonderfullife" data-col="2026-06" data-value="84" class="hcell" style="--d:45ms" x="336" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.218)"/>
+        <text x="386.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-06">84</text>
         <rect x="440" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-07" data-value="22" x="440" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.111)"/>
-        <text x="490.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">22</text>
+        <rect data-row="awonderfullife" data-col="2026-07" data-value="22" class="hcell" style="--d:90ms" x="440" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.111)"/>
+        <text x="490.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-07">22</text>
         <rect x="544" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-08" data-value="0" x="544" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="awonderfullife" data-col="2026-08" data-value="0" class="hcell" style="--d:135ms" x="544" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="648" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-09" data-value="0" x="648" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="awonderfullife" data-col="2026-09" data-value="0" class="hcell" style="--d:180ms" x="648" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-10" data-value="0" x="752" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="awonderfullife" data-col="2026-10" data-value="0" class="hcell" style="--d:225ms" x="752" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-11" data-value="1" x="856" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
-        <text x="906.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">1</text>
+        <rect data-row="awonderfullife" data-col="2026-11" data-value="1" class="hcell" style="--d:270ms" x="856" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="906.0" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-11">1</text>
         <rect x="960" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="awonderfullife" data-col="2026-12" data-value="0" x="960" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
-        <rect x="1088" y="136" width="7" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="awonderfullife" data-col="2026-12" data-value="0" class="hcell" style="--d:315ms" x="960" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect class="grow" x="1088" y="136" width="7" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1101" y="144" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">133</text>
+        </g>
+        <g class="hrow" data-repo="ezziclarity" data-y="156">
+        <rect class="hl-bg" x="40" y="154" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="172" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">BIZ</text>
         <text x="220" y="172" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">ezziclarity</text>
         <rect x="232" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-05" data-value="19" x="232" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.103)"/>
-        <text x="282.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">19</text>
+        <rect data-row="ezziclarity" data-col="2026-05" data-value="19" class="hcell" style="--d:12ms" x="232" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.103)"/>
+        <text x="282.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-05">19</text>
         <rect x="336" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-06" data-value="66" x="336" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.193)"/>
-        <text x="386.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">66</text>
+        <rect data-row="ezziclarity" data-col="2026-06" data-value="66" class="hcell" style="--d:57ms" x="336" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.193)"/>
+        <text x="386.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-06">66</text>
         <rect x="440" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-07" data-value="1" x="440" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
-        <text x="490.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">1</text>
+        <rect data-row="ezziclarity" data-col="2026-07" data-value="1" class="hcell" style="--d:102ms" x="440" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="490.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-07">1</text>
         <rect x="544" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-08" data-value="13" x="544" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.086)"/>
-        <text x="594.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">13</text>
+        <rect data-row="ezziclarity" data-col="2026-08" data-value="13" class="hcell" style="--d:147ms" x="544" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.086)"/>
+        <text x="594.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-08">13</text>
         <rect x="648" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-09" data-value="0" x="648" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezziclarity" data-col="2026-09" data-value="0" class="hcell" style="--d:192ms" x="648" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-10" data-value="0" x="752" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezziclarity" data-col="2026-10" data-value="0" class="hcell" style="--d:237ms" x="752" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-11" data-value="12" x="856" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.082)"/>
-        <text x="906.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">12</text>
+        <rect data-row="ezziclarity" data-col="2026-11" data-value="12" class="hcell" style="--d:282ms" x="856" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.082)"/>
+        <text x="906.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-11">12</text>
         <rect x="960" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezziclarity" data-col="2026-12" data-value="9" x="960" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.071)"/>
-        <text x="1010.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">9</text>
-        <rect x="1088" y="164" width="6" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="ezziclarity" data-col="2026-12" data-value="9" class="hcell" style="--d:327ms" x="960" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.071)"/>
+        <text x="1010.0" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-12">9</text>
+        <rect class="grow" x="1088" y="164" width="6" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1100" y="172" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">120</text>
+        </g>
+        <g class="hrow" data-repo="trackyourapp" data-y="184">
+        <rect class="hl-bg" x="40" y="182" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="200" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">LIVE</text>
         <text x="220" y="200" fill="#f08a59" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">trackyourapp</text>
         <rect x="232" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-05" data-value="65" x="232" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.191)"/>
-        <text x="282.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">65</text>
+        <rect data-row="trackyourapp" data-col="2026-05" data-value="65" class="hcell" style="--d:24ms" x="232" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.191)"/>
+        <text x="282.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-05">65</text>
         <rect x="336" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-06" data-value="750" x="336" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.650)"/>
-        <text x="386.0" y="200" fill="#2d3142" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">750</text>
+        <rect data-row="trackyourapp" data-col="2026-06" data-value="750" class="hcell" style="--d:69ms" x="336" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.650)"/>
+        <text x="386.0" y="200" fill="#2d3142" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-06">750</text>
         <rect x="440" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-07" data-value="932" data-focal="true" x="440" y="184" width="100" height="24" rx="2" fill="#f08a59" fill-opacity="0.85" stroke="#f08a59" stroke-width="1.2"/>
-        <text x="490.0" y="200" fill="#111111" font-size="9.9" font-family="'Asap', sans-serif" font-weight="600" text-anchor="middle">932</text>
+        <rect data-row="trackyourapp" data-col="2026-07" data-value="932" data-focal="true" class="hcell" style="--d:114ms" x="440" y="184" width="100" height="24" rx="2" fill="#f08a59" fill-opacity="0.85" stroke="#f08a59" stroke-width="1.2"/>
+        <text x="490.0" y="200" fill="#111111" font-size="9.9" font-family="'Asap', sans-serif" font-weight="600" text-anchor="middle" class="hval" data-col="2026-07">932</text>
         <rect x="544" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-08" data-value="75" x="544" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.206)"/>
-        <text x="594.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">75</text>
+        <rect data-row="trackyourapp" data-col="2026-08" data-value="75" class="hcell" style="--d:159ms" x="544" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.206)"/>
+        <text x="594.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-08">75</text>
         <rect x="648" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-09" data-value="34" x="648" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.138)"/>
-        <text x="698.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">34</text>
+        <rect data-row="trackyourapp" data-col="2026-09" data-value="34" class="hcell" style="--d:204ms" x="648" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.138)"/>
+        <text x="698.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-09">34</text>
         <rect x="752" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-10" data-value="2" x="752" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
-        <text x="802.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">2</text>
+        <rect data-row="trackyourapp" data-col="2026-10" data-value="2" class="hcell" style="--d:249ms" x="752" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="802.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-10">2</text>
         <rect x="856" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-11" data-value="168" x="856" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.308)"/>
-        <text x="906.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">168</text>
+        <rect data-row="trackyourapp" data-col="2026-11" data-value="168" class="hcell" style="--d:294ms" x="856" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.308)"/>
+        <text x="906.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-11">168</text>
         <rect x="960" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="trackyourapp" data-col="2026-12" data-value="24" x="960" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.116)"/>
-        <text x="1010.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">24</text>
-        <rect x="1088" y="192" width="108" height="8" rx="2" fill="#f08a59" fill-opacity="0.85"/>
+        <rect data-row="trackyourapp" data-col="2026-12" data-value="24" class="hcell" style="--d:339ms" x="960" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.116)"/>
+        <text x="1010.0" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-12">24</text>
+        <rect class="grow" x="1088" y="192" width="108" height="8" rx="2" fill="#f08a59" fill-opacity="0.85"/>
         <text x="1202" y="200" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">2,050</text>
+        </g>
+        <g class="hrow" data-repo="ezzi-bookshelf" data-y="212">
+        <rect class="hl-bg" x="40" y="210" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="228" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">BIZ</text>
         <text x="220" y="228" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">ezzi-bookshelf</text>
         <rect x="232" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-05" data-value="0" x="232" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-05" data-value="0" class="hcell" style="--d:36ms" x="232" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-06" data-value="27" x="336" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
-        <text x="386.0" y="228" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">27</text>
+        <rect data-row="ezzi-bookshelf" data-col="2026-06" data-value="27" class="hcell" style="--d:81ms" x="336" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
+        <text x="386.0" y="228" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-06">27</text>
         <rect x="440" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-07" data-value="8" x="440" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.067)"/>
-        <text x="490.0" y="228" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">8</text>
+        <rect data-row="ezzi-bookshelf" data-col="2026-07" data-value="8" class="hcell" style="--d:126ms" x="440" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.067)"/>
+        <text x="490.0" y="228" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-07">8</text>
         <rect x="544" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-08" data-value="54" x="544" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.174)"/>
-        <text x="594.0" y="228" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">54</text>
+        <rect data-row="ezzi-bookshelf" data-col="2026-08" data-value="54" class="hcell" style="--d:171ms" x="544" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.174)"/>
+        <text x="594.0" y="228" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-08">54</text>
         <rect x="648" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-09" data-value="0" x="648" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-09" data-value="0" class="hcell" style="--d:216ms" x="648" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-10" data-value="0" x="752" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-10" data-value="0" class="hcell" style="--d:261ms" x="752" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-11" data-value="0" x="856" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-11" data-value="0" class="hcell" style="--d:306ms" x="856" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="960" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-bookshelf" data-col="2026-12" data-value="0" x="960" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
-        <rect x="1088" y="220" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-12" data-value="0" class="hcell" style="--d:351ms" x="960" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect class="grow" x="1088" y="220" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1099" y="228" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">89</text>
+        </g>
+        <g class="hrow" data-repo="sunset-app" data-y="240">
+        <rect class="hl-bg" x="40" y="238" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="256" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">WIP</text>
         <text x="220" y="256" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">sunset-app</text>
         <rect x="232" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-05" data-value="0" x="232" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="sunset-app" data-col="2026-05" data-value="0" class="hcell" style="--d:48ms" x="232" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-06" data-value="0" x="336" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="sunset-app" data-col="2026-06" data-value="0" class="hcell" style="--d:93ms" x="336" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-07" data-value="44" x="440" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.157)"/>
-        <text x="490.0" y="256" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">44</text>
+        <rect data-row="sunset-app" data-col="2026-07" data-value="44" class="hcell" style="--d:138ms" x="440" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.157)"/>
+        <text x="490.0" y="256" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-07">44</text>
         <rect x="544" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-08" data-value="0" x="544" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="sunset-app" data-col="2026-08" data-value="0" class="hcell" style="--d:183ms" x="544" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="648" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-09" data-value="0" x="648" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="sunset-app" data-col="2026-09" data-value="0" class="hcell" style="--d:228ms" x="648" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-10" data-value="0" x="752" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="sunset-app" data-col="2026-10" data-value="0" class="hcell" style="--d:273ms" x="752" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-11" data-value="0" x="856" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="sunset-app" data-col="2026-11" data-value="0" class="hcell" style="--d:318ms" x="856" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="960" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="sunset-app" data-col="2026-12" data-value="0" x="960" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
-        <rect x="1088" y="248" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="sunset-app" data-col="2026-12" data-value="0" class="hcell" style="--d:363ms" x="960" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect class="grow" x="1088" y="248" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1096" y="256" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">44</text>
+        </g>
+        <g class="hrow" data-repo="ezzi-clarity-os" data-y="268">
+        <rect class="hl-bg" x="40" y="266" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="284" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">BIZ</text>
         <text x="220" y="284" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">ezzi-clarity-os</text>
         <rect x="232" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-05" data-value="0" x="232" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-05" data-value="0" class="hcell" style="--d:60ms" x="232" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-06" data-value="0" x="336" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-06" data-value="0" class="hcell" style="--d:105ms" x="336" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-07" data-value="0" x="440" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-07" data-value="0" class="hcell" style="--d:150ms" x="440" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-08" data-value="88" x="544" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.223)"/>
-        <text x="594.0" y="284" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">88</text>
+        <rect data-row="ezzi-clarity-os" data-col="2026-08" data-value="88" class="hcell" style="--d:195ms" x="544" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.223)"/>
+        <text x="594.0" y="284" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-08">88</text>
         <rect x="648" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-09" data-value="0" x="648" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-09" data-value="0" class="hcell" style="--d:240ms" x="648" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-10" data-value="0" x="752" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-10" data-value="0" class="hcell" style="--d:285ms" x="752" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-11" data-value="0" x="856" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-11" data-value="0" class="hcell" style="--d:330ms" x="856" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="960" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity-os" data-col="2026-12" data-value="0" x="960" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
-        <rect x="1088" y="276" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-12" data-value="0" class="hcell" style="--d:375ms" x="960" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect class="grow" x="1088" y="276" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1099" y="284" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">88</text>
+        </g>
+        <g class="hrow" data-repo="ezzi-clarity" data-y="296">
+        <rect class="hl-bg" x="40" y="294" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="312" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">BIZ</text>
         <text x="220" y="312" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">ezzi-clarity</text>
         <rect x="232" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-05" data-value="0" x="232" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity" data-col="2026-05" data-value="0" class="hcell" style="--d:72ms" x="232" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-06" data-value="0" x="336" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity" data-col="2026-06" data-value="0" class="hcell" style="--d:117ms" x="336" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-07" data-value="0" x="440" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity" data-col="2026-07" data-value="0" class="hcell" style="--d:162ms" x="440" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-08" data-value="19" x="544" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.103)"/>
-        <text x="594.0" y="312" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">19</text>
+        <rect data-row="ezzi-clarity" data-col="2026-08" data-value="19" class="hcell" style="--d:207ms" x="544" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.103)"/>
+        <text x="594.0" y="312" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-08">19</text>
         <rect x="648" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-09" data-value="0" x="648" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity" data-col="2026-09" data-value="0" class="hcell" style="--d:252ms" x="648" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-10" data-value="0" x="752" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity" data-col="2026-10" data-value="0" class="hcell" style="--d:297ms" x="752" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-11" data-value="0" x="856" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ezzi-clarity" data-col="2026-11" data-value="0" class="hcell" style="--d:342ms" x="856" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="960" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ezzi-clarity" data-col="2026-12" data-value="0" x="960" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
-        <rect x="1088" y="304" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="ezzi-clarity" data-col="2026-12" data-value="0" class="hcell" style="--d:387ms" x="960" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect class="grow" x="1088" y="304" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1096" y="312" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">19</text>
+        </g>
+        <g class="hrow" data-repo="canadiantobe" data-y="324">
+        <rect class="hl-bg" x="40" y="322" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="340" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">LIVE</text>
         <text x="220" y="340" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">canadiantobe</text>
         <rect x="232" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-05" data-value="0" x="232" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="canadiantobe" data-col="2026-05" data-value="0" class="hcell" style="--d:84ms" x="232" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-06" data-value="0" x="336" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="canadiantobe" data-col="2026-06" data-value="0" class="hcell" style="--d:129ms" x="336" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-07" data-value="0" x="440" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="canadiantobe" data-col="2026-07" data-value="0" class="hcell" style="--d:174ms" x="440" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-08" data-value="234" x="544" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.363)"/>
-        <text x="594.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">234</text>
+        <rect data-row="canadiantobe" data-col="2026-08" data-value="234" class="hcell" style="--d:219ms" x="544" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.363)"/>
+        <text x="594.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-08">234</text>
         <rect x="648" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-09" data-value="251" x="648" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.376)"/>
-        <text x="698.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">251</text>
+        <rect data-row="canadiantobe" data-col="2026-09" data-value="251" class="hcell" style="--d:264ms" x="648" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.376)"/>
+        <text x="698.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-09">251</text>
         <rect x="752" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-10" data-value="0" x="752" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="canadiantobe" data-col="2026-10" data-value="0" class="hcell" style="--d:309ms" x="752" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-11" data-value="9" x="856" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.071)"/>
-        <text x="906.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">9</text>
+        <rect data-row="canadiantobe" data-col="2026-11" data-value="9" class="hcell" style="--d:354ms" x="856" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.071)"/>
+        <text x="906.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-11">9</text>
         <rect x="960" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="canadiantobe" data-col="2026-12" data-value="4" x="960" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
-        <text x="1010.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">4</text>
-        <rect x="1088" y="332" width="26" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="canadiantobe" data-col="2026-12" data-value="4" class="hcell" style="--d:399ms" x="960" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="1010.0" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-12">4</text>
+        <rect class="grow" x="1088" y="332" width="26" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1120" y="340" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">498</text>
+        </g>
+        <g class="hrow" data-repo="ca-in-mktplc" data-y="352">
+        <rect class="hl-bg" x="40" y="350" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="368" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">WIP</text>
         <text x="220" y="368" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">ca-in-mktplc</text>
         <rect x="232" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-05" data-value="0" x="232" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-05" data-value="0" class="hcell" style="--d:96ms" x="232" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-06" data-value="0" x="336" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-06" data-value="0" class="hcell" style="--d:141ms" x="336" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-07" data-value="0" x="440" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-07" data-value="0" class="hcell" style="--d:186ms" x="440" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-08" data-value="0" x="544" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-08" data-value="0" class="hcell" style="--d:231ms" x="544" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="648" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-09" data-value="0" x="648" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-09" data-value="0" class="hcell" style="--d:276ms" x="648" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-10" data-value="27" x="752" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
-        <text x="802.0" y="368" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">27</text>
+        <rect data-row="ca-in-mktplc" data-col="2026-10" data-value="27" class="hcell" style="--d:321ms" x="752" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
+        <text x="802.0" y="368" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-10">27</text>
         <rect x="856" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-11" data-value="8" x="856" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.067)"/>
-        <text x="906.0" y="368" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">8</text>
+        <rect data-row="ca-in-mktplc" data-col="2026-11" data-value="8" class="hcell" style="--d:366ms" x="856" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.067)"/>
+        <text x="906.0" y="368" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-11">8</text>
         <rect x="960" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ca-in-mktplc" data-col="2026-12" data-value="0" x="960" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
-        <rect x="1088" y="360" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-12" data-value="0" class="hcell" style="--d:411ms" x="960" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect class="grow" x="1088" y="360" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1096" y="368" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">35</text>
+        </g>
+        <g class="hrow" data-repo="vijaybpanangi" data-y="380">
+        <rect class="hl-bg" x="40" y="378" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="396" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">ME</text>
         <text x="220" y="396" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">vijaybpanangi</text>
         <rect x="232" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-05" data-value="0" x="232" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="vijaybpanangi" data-col="2026-05" data-value="0" class="hcell" style="--d:108ms" x="232" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-06" data-value="0" x="336" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="vijaybpanangi" data-col="2026-06" data-value="0" class="hcell" style="--d:153ms" x="336" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-07" data-value="0" x="440" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="vijaybpanangi" data-col="2026-07" data-value="0" class="hcell" style="--d:198ms" x="440" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-08" data-value="0" x="544" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="vijaybpanangi" data-col="2026-08" data-value="0" class="hcell" style="--d:243ms" x="544" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="648" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-09" data-value="0" x="648" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="vijaybpanangi" data-col="2026-09" data-value="0" class="hcell" style="--d:288ms" x="648" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-10" data-value="35" x="752" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.140)"/>
-        <text x="802.0" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">35</text>
+        <rect data-row="vijaybpanangi" data-col="2026-10" data-value="35" class="hcell" style="--d:333ms" x="752" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.140)"/>
+        <text x="802.0" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-10">35</text>
         <rect x="856" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-11" data-value="30" x="856" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.130)"/>
-        <text x="906.0" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">30</text>
+        <rect data-row="vijaybpanangi" data-col="2026-11" data-value="30" class="hcell" style="--d:378ms" x="856" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.130)"/>
+        <text x="906.0" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-11">30</text>
         <rect x="960" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="vijaybpanangi" data-col="2026-12" data-value="34" x="960" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.138)"/>
-        <text x="1010.0" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">34</text>
-        <rect x="1088" y="388" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
-        <text x="1099" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">99</text>
+        <rect data-row="vijaybpanangi" data-col="2026-12" data-value="36" class="hcell" style="--d:423ms" x="960" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.142)"/>
+        <text x="1010.0" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-12">36</text>
+        <rect class="grow" x="1088" y="388" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1099" y="396" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">101</text>
+        </g>
+        <g class="hrow" data-repo="helpnearby" data-y="408">
+        <rect class="hl-bg" x="40" y="406" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="424" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">LIVE</text>
         <text x="220" y="424" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">helpnearby</text>
         <rect x="232" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-05" data-value="0" x="232" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="helpnearby" data-col="2026-05" data-value="0" class="hcell" style="--d:120ms" x="232" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-06" data-value="0" x="336" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="helpnearby" data-col="2026-06" data-value="0" class="hcell" style="--d:165ms" x="336" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-07" data-value="0" x="440" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="helpnearby" data-col="2026-07" data-value="0" class="hcell" style="--d:210ms" x="440" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-08" data-value="0" x="544" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="helpnearby" data-col="2026-08" data-value="0" class="hcell" style="--d:255ms" x="544" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="648" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-09" data-value="0" x="648" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="helpnearby" data-col="2026-09" data-value="0" class="hcell" style="--d:300ms" x="648" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-10" data-value="0" x="752" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="helpnearby" data-col="2026-10" data-value="0" class="hcell" style="--d:345ms" x="752" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-11" data-value="12" x="856" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.082)"/>
-        <text x="906.0" y="424" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">12</text>
+        <rect data-row="helpnearby" data-col="2026-11" data-value="12" class="hcell" style="--d:390ms" x="856" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.082)"/>
+        <text x="906.0" y="424" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-11">12</text>
         <rect x="960" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="helpnearby" data-col="2026-12" data-value="27" x="960" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
-        <text x="1010.0" y="424" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">27</text>
-        <rect x="1088" y="416" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="helpnearby" data-col="2026-12" data-value="27" class="hcell" style="--d:435ms" x="960" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
+        <text x="1010.0" y="424" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-12">27</text>
+        <rect class="grow" x="1088" y="416" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1096" y="424" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">39</text>
+        </g>
+        <g class="hrow" data-repo="career-portfolio" data-y="436">
+        <rect class="hl-bg" x="40" y="434" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="452" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">ME</text>
         <text x="220" y="452" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">career-portfolio</text>
         <rect x="232" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-05" data-value="0" x="232" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="career-portfolio" data-col="2026-05" data-value="0" class="hcell" style="--d:132ms" x="232" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-06" data-value="0" x="336" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="career-portfolio" data-col="2026-06" data-value="0" class="hcell" style="--d:177ms" x="336" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-07" data-value="0" x="440" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="career-portfolio" data-col="2026-07" data-value="0" class="hcell" style="--d:222ms" x="440" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-08" data-value="0" x="544" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="career-portfolio" data-col="2026-08" data-value="0" class="hcell" style="--d:267ms" x="544" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="648" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-09" data-value="0" x="648" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="career-portfolio" data-col="2026-09" data-value="0" class="hcell" style="--d:312ms" x="648" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-10" data-value="0" x="752" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="career-portfolio" data-col="2026-10" data-value="0" class="hcell" style="--d:357ms" x="752" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-11" data-value="0" x="856" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="career-portfolio" data-col="2026-11" data-value="0" class="hcell" style="--d:402ms" x="856" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="960" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="career-portfolio" data-col="2026-12" data-value="22" x="960" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.111)"/>
-        <text x="1010.0" y="452" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">22</text>
-        <rect x="1088" y="444" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="career-portfolio" data-col="2026-12" data-value="22" class="hcell" style="--d:447ms" x="960" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.111)"/>
+        <text x="1010.0" y="452" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-12">22</text>
+        <rect class="grow" x="1088" y="444" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1096" y="452" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">22</text>
+        </g>
+        <g class="hrow" data-repo="ClaudeProjects" data-y="464">
+        <rect class="hl-bg" x="40" y="462" width="1200" height="28" rx="4" fill="rgba(245,245,245,0.06)"/>
         <text x="48" y="480" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">ME</text>
         <text x="220" y="480" fill="#f5f5f5" font-size="12.1" font-family="'Asap', sans-serif" font-weight="600" text-anchor="end">ClaudeProjects</text>
         <rect x="232" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-05" data-value="0" x="232" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ClaudeProjects" data-col="2026-05" data-value="0" class="hcell" style="--d:144ms" x="232" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="336" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-06" data-value="0" x="336" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ClaudeProjects" data-col="2026-06" data-value="0" class="hcell" style="--d:189ms" x="336" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="440" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-07" data-value="0" x="440" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ClaudeProjects" data-col="2026-07" data-value="0" class="hcell" style="--d:234ms" x="440" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="544" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-08" data-value="0" x="544" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ClaudeProjects" data-col="2026-08" data-value="0" class="hcell" style="--d:279ms" x="544" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="648" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-09" data-value="0" x="648" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ClaudeProjects" data-col="2026-09" data-value="0" class="hcell" style="--d:324ms" x="648" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="752" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-10" data-value="0" x="752" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ClaudeProjects" data-col="2026-10" data-value="0" class="hcell" style="--d:369ms" x="752" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="856" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-11" data-value="0" x="856" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect data-row="ClaudeProjects" data-col="2026-11" data-value="0" class="hcell" style="--d:414ms" x="856" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
         <rect x="960" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
-        <rect data-row="ClaudeProjects" data-col="2026-12" data-value="47" x="960" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.163)"/>
-        <text x="1010.0" y="480" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle">47</text>
-        <rect x="1088" y="472" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <rect data-row="ClaudeProjects" data-col="2026-12" data-value="47" class="hcell" style="--d:459ms" x="960" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.163)"/>
+        <text x="1010.0" y="480" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="middle" class="hval" data-col="2026-12">47</text>
+        <rect class="grow" x="1088" y="472" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
         <text x="1096" y="480" fill="#f5f5f5" font-size="9.9" font-family="'Asap', sans-serif" text-anchor="start">47</text>
+        </g>
         <line x1="40" y1="520" x2="1240" y2="520" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
         <text x="40" y="536" fill="#bfc0c0" font-size="8.8" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
         <text x="40" y="560" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">LOW</text>
@@ -685,18 +861,18 @@
         <text x="176" y="560" fill="#bfc0c0" font-size="7.7" font-family="'Asap', sans-serif" text-anchor="start" letter-spacing="0.14em">HIGH</text>
         <rect x="220" y="552" width="18" height="10" rx="2" fill="#f08a59" fill-opacity="0.85"/>
         <text x="244" y="560" fill="#bfc0c0" font-size="9.4" font-family="'Asap', sans-serif" text-anchor="start">Peak cell: trackyourapp, July 2026 · 932 commits</text>
-        <text x="1240" y="560" fill="#bfc0c0" font-size="9.4" font-family="'Asap', sans-serif" text-anchor="end" font-style="italic">Ramp: √ scale, 1–750 commits (peak cell excluded). Rows ordered by first commit. Totals are all-time, default branch only.</text>
+        <text x="1240" y="560" fill="#bfc0c0" font-size="9.4" font-family="'Asap', sans-serif" text-anchor="end" font-style="italic" class="order-note">Ramp: √ scale, 1–750 commits (peak cell excluded). Rows ordered by first commit. Totals are all-time, default branch only.</text>
       </svg>
     </div>
   </section>
 
-  <section class="figure">
+  <section class="figure reveal">
     <div class="fig-head">
       <h2><span class="fig-no">FIG. 3</span>The details</h2>
       <p>Track Your App up close, then releases, languages, build speed and the sister sites.</p>
     </div>
     <div class="cards">
-      <div class="card focal">
+      <div class="card focal" data-repo="trackyourapp">
         <p class="eyebrow">Flagship</p>
         <div class="card-header"><span class="card-dot coral"></span><h3>Track Your App · trackyourapp.ca</h3></div>
         <div class="stats">
@@ -754,10 +930,10 @@
         <p class="eyebrow">The family</p>
         <div class="card-header"><span class="card-dot link"></span><h3>Four sister sites, one owner</h3></div>
         <div class="family">
-          <div><p class="d">trackyourapp.ca</p><p class="t">Free community tracker for immigration applicants</p></div>
-          <div><p class="d">ezziclarity.ca</p><p class="t">Educational consulting for students and employers</p></div>
-          <div><p class="d">canadiantobe.ca</p><p class="t">Canadian culture and belonging, with a sticker store</p></div>
-          <div><p class="d">helpnearby.ca</p><p class="t">Everyday help near you, in English and French</p></div>
+          <a href="https://trackyourapp.ca"><p class="d">trackyourapp.ca <span class="arrow">↗</span></p><p class="t">Free community tracker for immigration applicants</p></a>
+          <a href="https://ezziclarity.ca"><p class="d">ezziclarity.ca <span class="arrow">↗</span></p><p class="t">Educational consulting for students and employers</p></a>
+          <a href="https://canadiantobe.ca"><p class="d">canadiantobe.ca <span class="arrow">↗</span></p><p class="t">Canadian culture and belonging, with a sticker store</p></a>
+          <a href="https://helpnearby.ca"><p class="d">helpnearby.ca <span class="arrow">↗</span></p><p class="t">Everyday help near you, in English and French</p></a>
         </div>
         <p class="foot">awonderfullife.ca, the personal essay blog, is separate from the family.</p>
       </div>
@@ -769,5 +945,155 @@
     <span>Diagram Design · editorial skin · dark</span>
   </footer>
 </div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="page-data">{"months":["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"monthNames":["May 2026","June 2026","July 2026","August 2026","September 2026","October 2026","November 2026","December 2026"],"monthTotals":[110,927,1007,483,285,64,240,169],"total":3285,"repos":{"ClaudeProjects":{"desc":"Job-search agent built with Claude","stack":"Python \u00b7 synced from laptop","live":false,"public":false,"group":"ME","groupName":"Career & profile","commits":47,"prs":22,"releases":0,"release":"","first":"2026-12-27","pushed":"2026-12-29","url":"","langs":["Python","CSS","HTML"],"months":[0,0,0,0,0,0,0,47],"focal":false},"awonderfullife":{"desc":"Personal essay blog \u00b7 18 essays","stack":"Eleventy 3 \u00b7 Workers \u00b7 Pagefind","live":true,"public":true,"group":"LIVE","groupName":"Live websites","commits":133,"prs":69,"releases":2,"release":"v3.7.0","first":"2026-05-25","pushed":"2026-11-09","url":"https://awonderfullife.ca","langs":["TypeScript","JavaScript","CSS"],"months":[26,84,22,0,0,0,1,0],"focal":false},"ca-in-mktplc":{"desc":"India\u2013Canada B2B sourcing market","stack":"Prototype \u00b7 brief v1.3","live":false,"public":false,"group":"WIP","groupName":"In development","commits":35,"prs":42,"releases":21,"release":"v0.6.6","first":"2026-10-05","pushed":"2026-12-08","url":"","langs":["HTML","JavaScript","TypeScript"],"months":[0,0,0,0,0,27,8,0],"focal":false},"canadiantobe":{"desc":"Satire site + Stripe sticker store","stack":"Workers \u00b7 D1 \u00b7 Stripe \u00b7 D3","live":true,"public":false,"group":"LIVE","groupName":"Live websites","commits":498,"prs":98,"releases":7,"release":"v1.1.0","first":"2026-08-24","pushed":"2026-12-06","url":"https://canadiantobe.ca","langs":["HTML","TypeScript","CSS"],"months":[0,0,0,234,251,0,9,4],"focal":false},"career-portfolio":{"desc":"Career knowledge base","stack":"Markdown \u00b7 case studies","live":false,"public":false,"group":"ME","groupName":"Career & profile","commits":22,"prs":0,"releases":0,"release":"","first":"2026-12-15","pushed":"2026-12-15","url":"","langs":[],"months":[0,0,0,0,0,0,0,22],"focal":false},"ezzi-bookshelf":{"desc":"Children's books \u00b7 3 live on KDP","stack":"Python pipeline \u00b7 7 titles","live":false,"public":false,"group":"BIZ","groupName":"Ezzi Clarity","commits":89,"prs":27,"releases":0,"release":"","first":"2026-06-08","pushed":"2026-08-26","url":"","langs":["Python"],"months":[0,27,8,54,0,0,0,0],"focal":false},"ezzi-clarity-os":{"desc":"Corporate governance + records","stack":"Markdown \u00b7 policies \u00b7 standards","live":false,"public":false,"group":"BIZ","groupName":"Ezzi Clarity","commits":88,"prs":28,"releases":1,"release":"v1.0.0","first":"2026-08-04","pushed":"2026-08-04","url":"","langs":[],"months":[0,0,0,88,0,0,0,0],"focal":false},"ezzi-clarity":{"desc":"Business knowledge base","stack":"Markdown \u00b7 strategy \u00b7 curriculum","live":false,"public":false,"group":"BIZ","groupName":"Ezzi Clarity","commits":19,"prs":0,"releases":0,"release":"","first":"2026-08-24","pushed":"2026-08-24","url":"","langs":[],"months":[0,0,0,19,0,0,0,0],"focal":false},"ezziclarity":{"desc":"Trilingual site \u00b7 EN / FR / AR (RTL)","stack":"HTML \u00b7 CSS \u00b7 Cloudflare Pages","live":true,"public":true,"group":"BIZ","groupName":"Ezzi Clarity","commits":120,"prs":33,"releases":7,"release":"v3.9.8","first":"2026-05-26","pushed":"2026-12-06","url":"https://ezziclarity.ca","langs":["HTML","CSS"],"months":[19,66,1,13,0,0,12,9],"focal":false},"helpnearby":{"desc":"Bilingual guide to help in Canada","stack":"Static generator \u00b7 EN / FR","live":true,"public":false,"group":"LIVE","groupName":"Live websites","commits":39,"prs":38,"releases":10,"release":"v1.6.0","first":"2026-11-30","pushed":"2026-12-07","url":"https://helpnearby.ca","langs":["JavaScript","CSS","Python"],"months":[0,0,0,0,0,0,12,27],"focal":false},"sunset-app":{"desc":"Namaz \u00b7 prayer times + Qibla","stack":"Swift \u00b7 iOS \u00b7 offline-first","live":false,"public":false,"group":"WIP","groupName":"In development","commits":44,"prs":3,"releases":0,"release":"","first":"2026-07-20","pushed":"2026-07-21","url":"","langs":["Swift","Python"],"months":[0,0,44,0,0,0,0,0],"focal":false},"trackyourapp":{"desc":"Immigration tracker + iOS app","stack":"Next.js 16 \u00b7 D1 \u00b7 Auth.js \u00b7 SwiftUI","live":true,"public":false,"group":"LIVE","groupName":"Live websites","commits":2050,"prs":455,"releases":74,"release":"v8.144","first":"2026-05-29","pushed":"2026-12-29","url":"https://trackyourapp.ca","langs":["TypeScript","Swift","CSS"],"months":[65,750,932,75,34,2,168,24],"focal":true},"vijaybpanangi":{"desc":"Profile README + stats Action","stack":"Markdown \u00b7 GitHub Actions","live":false,"public":true,"group":"ME","groupName":"Career & profile","commits":101,"prs":6,"releases":0,"release":"","first":"2026-10-06","pushed":"2026-12-30","url":"","langs":["HTML","Python"],"months":[0,0,0,0,0,35,30,36],"focal":false}}}</script>
+<script>
+
+(() => {
+  document.documentElement.classList.add('ready');
+  const D = JSON.parse(document.getElementById('page-data').textContent);
+  const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+  const fmt = n => n.toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const day = iso => `${MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}, ${iso.slice(0, 4)}`;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tip = $('#tip'), map = $('#map'), heat = $('#heatmap');
+  let pinned = null;
+
+  // ---------- tooltip
+  function place(x, y) {
+    const r = tip.getBoundingClientRect(), pad = 14;
+    let left = x + 18, top = y + 18;
+    if (left + r.width > innerWidth - pad) left = x - r.width - 18;
+    if (top + r.height > innerHeight - pad) top = Math.max(pad, innerHeight - r.height - pad);
+    tip.style.left = Math.max(pad, left) + 'px';
+    tip.style.top = top + 'px';
+  }
+  function show(html, e) {
+    tip.innerHTML = html; tip.hidden = false;
+    place(e.clientX, e.clientY);
+    requestAnimationFrame(() => tip.classList.add('show'));
+  }
+  function hide() { if (pinned) return; tip.classList.remove('show'); tip.hidden = true; }
+
+  function repoCard(n) {
+    const r = D.repos[n], max = Math.max(...r.months, 1);
+    const spark = r.months.map((v, i) => `<i class="${v === max && v > 0 ? 'max' : ''}" style="height:${Math.max(2, v / max * 34)}px" title="${D.monthNames[i]}: ${v}"></i>`).join('');
+    const tags = (r.live ? '<span class="tag live">LIVE</span>' : '') + `<span class="tag">${r.public ? 'PUBLIC' : 'PRIVATE'}</span>`;
+    return `<div class="t-eye"><span>${esc(r.groupName)}</span><span class="t-tags">${tags}</span></div>
+      <h4 class="${r.focal ? 'focal' : ''}">${esc(n)}</h4><div class="t-desc">${esc(r.desc)}<br>${esc(r.stack)}</div>
+      <div class="t-stats"><div><b>${fmt(r.commits)}</b><span>commits</span></div><div><b>${fmt(r.prs)}</b><span>PRs</span></div><div><b>${r.releases}</b><span>releases</span></div></div>
+      <div class="spark">${spark}</div><div class="spark-l"><span>${D.monthNames[0].slice(0, 3).toUpperCase()}</span><span>LAST 8 MONTHS</span><span>${D.monthNames.at(-1).slice(0, 3).toUpperCase()}</span></div>
+      <div class="t-meta">${(r.commits / D.total * 100).toFixed(1)}% of all commits${r.release ? ' · latest ' + esc(r.release) : ''}<br>
+      First commit ${day(r.first)} · last push ${day(r.pushed)}${r.langs.length ? '<br>' + r.langs.map(esc).join(' · ') : ''}
+      ${r.url ? `<br><a href="${esc(r.url)}" target="_blank" rel="noopener">Visit ${esc(r.url.replace('https://', ''))} ↗</a>` : ''}</div>`;
+  }
+
+  // ---------- spotlight + filters (map rows, heatmap rows, focal card)
+  let filter = 'all';
+  const match = n => {
+    const r = D.repos[n];
+    if (pinned) return n === pinned;
+    if (filter === 'all') return true;
+    if (filter === 'live') return r.live;
+    if (filter === 'public') return r.public;
+    if (filter === 'private') return !r.public;
+    return 'g:' + r.group === filter;
+  };
+  function apply() {
+    $$('.repo, .hrow').forEach(el => el.classList.toggle('dim', !match(el.dataset.repo)));
+    $$('.repo').forEach(el => el.classList.toggle('pinned', el.dataset.repo === pinned));
+  }
+  $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.filter; unpin();
+    $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  function link(n, on) {
+    $$(`.repo[data-repo="${CSS.escape(n)}"], .hrow[data-repo="${CSS.escape(n)}"]`).forEach(el => el.classList.toggle('on', on));
+  }
+  function unpin() { if (!pinned) return; pinned = null; tip.classList.remove('pinned'); hide(); apply(); }
+
+  $$('.repo').forEach(g => {
+    const n = g.dataset.repo;
+    g.addEventListener('pointerenter', e => { link(n, true); if (!pinned) show(repoCard(n), e); });
+    g.addEventListener('pointermove', e => { if (!pinned) place(e.clientX, e.clientY); });
+    g.addEventListener('pointerleave', () => { link(n, false); hide(); });
+    g.addEventListener('click', e => {
+      e.stopPropagation();
+      if (pinned === n) return unpin();
+      pinned = n; show(repoCard(n), e); tip.classList.add('pinned'); apply();
+    });
+  });
+  document.addEventListener('click', e => { if (pinned && !tip.contains(e.target)) unpin(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') unpin(); });
+  addEventListener('scroll', () => { if (!pinned) hide(); }, { passive: true });
+
+  // ---------- heatmap crosshair
+  function cross(n, col) {
+    heat.classList.toggle('xh', !!(n || col));
+    $$('.hcell, .hval', heat).forEach(el => {
+      const row = el.closest('.hrow')?.dataset.repo;
+      el.classList.toggle('x', (n && row === n) || (col && el.dataset.col === col));
+    });
+    $$('.mbar', heat).forEach(el => el.classList.toggle('on', el.dataset.col === col));
+  }
+  $$('.hcell', heat).forEach(c => {
+    const n = c.dataset.row, col = c.dataset.col, v = +c.dataset.value, i = D.months.indexOf(col);
+    const mt = D.monthTotals[i], r = D.repos[n];
+    const html = () => `<div class="t-eye"><span>${esc(D.monthNames[i])}</span><span>${esc(r.groupName)}</span></div>
+      <h4 class="${r.focal ? 'focal' : ''}">${esc(n)}</h4><div class="t-big">${fmt(v)} <span style="font-size:.8rem;color:var(--color-muted)">commit${v === 1 ? '' : 's'}</span></div>
+      <div class="t-bar"><i style="width:${mt ? v / mt * 100 : 0}%"></i></div>
+      <div class="t-meta">${mt ? (v / mt * 100).toFixed(1) : 0}% of ${fmt(mt)} commits that month · ${r.commits ? (v / r.commits * 100).toFixed(1) : 0}% of ${esc(n)}'s all-time total</div>`;
+    c.addEventListener('pointerenter', e => { cross(n, col); c.classList.add('cur'); if (!pinned) show(html(), e); });
+    c.addEventListener('pointermove', e => { if (!pinned) place(e.clientX, e.clientY); });
+    c.addEventListener('pointerleave', () => { cross(null, null); c.classList.remove('cur'); hide(); });
+  });
+  $$('.mhit', heat).forEach(m => {
+    const col = m.dataset.col, i = D.months.indexOf(col), mt = D.monthTotals[i];
+    const top = Object.entries(D.repos).map(([n, r]) => [n, r.months[i]]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const html = `<div class="t-eye"><span>Month</span><span>${fmt(mt)} commits</span></div><h4>${esc(D.monthNames[i])}</h4>
+      <div class="t-meta" style="margin-top:.4rem">${top.length ? 'Busiest repos:<br>' + top.map(([n, v]) => `<b>${esc(n)}</b> · ${fmt(v)}`).join('<br>') : 'No commits.'}</div>`;
+    m.addEventListener('pointerenter', e => { cross(null, col); if (!pinned) show(html, e); });
+    m.addEventListener('pointermove', e => { if (!pinned) place(e.clientX, e.clientY); });
+    m.addEventListener('pointerleave', () => { cross(null, null); hide(); });
+  });
+
+  // ---------- heatmap row order
+  const y0 = +heat.dataset.y0, step = +heat.dataset.step;
+  const rows = $$('.hrow', heat);
+  const orders = {
+    first: rows.map(r => r.dataset.repo),
+    commits: rows.map(r => r.dataset.repo).sort((a, b) => D.repos[b].commits - D.repos[a].commits),
+    recent: rows.map(r => r.dataset.repo).sort((a, b) => D.repos[b].pushed.localeCompare(D.repos[a].pushed)),
+  };
+  $$('[data-order]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-order]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const order = orders[b.dataset.order];
+    const note = $('.order-note', heat), labels = { first: 'first commit', commits: 'most commits', recent: 'latest push' };
+    if (note) note.textContent = note.textContent.replace(/Rows ordered by [^.]+\./, `Rows ordered by ${labels[b.dataset.order]}.`);
+    rows.forEach(r => { r.style.transform = `translate(0px, ${y0 + order.indexOf(r.dataset.repo) * step - +r.dataset.y}px)`; });
+  }));
+
+  // ---------- entrance motion + counters
+  function count(el) {
+    const end = +el.dataset.count, t0 = performance.now(), dur = 1100 + Math.min(end, 4000) / 8;
+    const tick = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(Math.round(end * e)); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  const sections = $$('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { sections.forEach(s => s.classList.add('in', 'settled')); return; }
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const s = en.target; io.unobserve(s);
+    s.classList.add('in'); $$('[data-count]', s).forEach(count);
+    setTimeout(() => s.classList.add('settled'), 1400);
+  }), { threshold: 0.12 });
+  sections.forEach(s => io.observe(s));
+})();
+
+</script>
 </body>
 </html>
