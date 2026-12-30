@@ -116,6 +116,11 @@ Ops          →  Git · GitHub Actions · Wrangler · CI/CD
       <td>An immigration tracker I built because I went through the Canadian Express Entry process myself and wished something better existed.<br/><br/>CRS score draw history, processing time trend analysis broken down by stage, interactive guides (eligibility, BOWP, SOWP, citizenship, CRS calculator, glossary), and an insights section that surfaces patterns most applicants miss. Built a <b>Civic Record design system</b> from scratch: five meaning-color families (maple/blue/green/amber/violet) with consistent token layers, migrated progressively across routes.<br/><br/><b>Seven locales</b>, thousands of daily users. Running as a Next.js app on Cloudflare Workers via OpenNext. This is the project I'm most proud of because it helps people during one of the most stressful waits of their lives.</td>
       <td><sub>Next.js · Workers · TypeScript · i18n · OpenNext</sub></td>
     </tr>
+    <tr>
+      <td>🧭&nbsp;<a href="https://helpnearby.ca"><b>Help Nearby</b></a></td>
+      <td>A free, plain-language guide to everyday help in Canada: crisis lines, health, food, housing, money, legal and family services. It's written for someone worried, tired or in a hurry, on a phone, possibly at night.<br/><br/>A small Node static generator builds <b>English and French as equals</b> (helpnearby.ca and aideaproximite.ca) from data files, and every entry shows the official source it came from and when it was checked. 911 and 9-8-8 stay one tap away on every page, pages about safety at home have a "Leave this site quickly" bar, and the Worker uses the province the host already provides for a gentle location hint while storing nothing. No accounts and no tracking.<br/><br/>It went from first commit to launch in <b>six days</b>, with 10 releases since.</td>
+      <td><sub>Static generator · Workers · EN / FR · IndexNow</sub></td>
+    </tr>
   </tbody>
 </table>
 
