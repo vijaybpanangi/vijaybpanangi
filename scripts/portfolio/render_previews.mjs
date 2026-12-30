@@ -7,6 +7,7 @@ const docs = path.resolve(process.argv[2] ?? 'docs');
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 for (const [file, out] of [['index.html', 'portfolio-light.png'], ['dark.html', 'portfolio-dark.png']]) {
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('file://' + path.join(docs, file));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
