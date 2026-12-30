@@ -29,7 +29,7 @@ Today I'm the **Manager of BI & Analytics** at **Exchange Solutions**, where I l
 
 > *What I love most about this work is the moment a stakeholder looks at a dashboard and says, "Oh, now I see it." That's the puzzle I keep coming back to: how do you take something complex and make it clear?*
 
-I studied Computer Science and Engineering at **Jawaharlal Nehru Technological University** in India, and that technical grounding has stayed useful in every role since. After work, I keep building. I've shipped **four live web products** on Cloudflare's edge, each one started to solve a real problem I had. I think the best way to understand how a business works is to own every layer of the product yourself: the application code, the DNS, the email infrastructure, the SEO, the payment processing, the monitoring.
+I studied Computer Science and Engineering at **Jawaharlal Nehru Technological University** in India, and that technical grounding has stayed useful in every role since. After work, I keep building. I've shipped **five live web products** on Cloudflare's edge, each one started to solve a real problem I had. I think the best way to understand how a business works is to own every layer of the product yourself: the application code, the DNS, the email infrastructure, the SEO, the payment processing, the monitoring.
 
 <br/>
 
