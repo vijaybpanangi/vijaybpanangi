@@ -4,9 +4,18 @@ on:
   schedule:
     - cron: '0 6 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/portfolio/**'
+      - '.github/workflows/update-stats.yml'
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
 
 jobs:
   update-stats:
@@ -60,12 +69,60 @@ jobs:
           sed -i "s|Pull_Requests-[0-9,]*+-|Pull_Requests-${PRS}+-|" README.md
           sed -i "s|Repositories-[0-9]*-16a34a|Repositories-${REPOS}-16a34a|" README.md
 
+      - name: Fetch portfolio data
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: scripts/portfolio/fetch_data.sh "$RUNNER_TEMP/portfolio-data"
+
+      - name: Rebuild portfolio page
+        run: |
+          python3 scripts/portfolio/build.py "$RUNNER_TEMP/portfolio-data" docs/index.html light
+          python3 scripts/portfolio/build.py "$RUNNER_TEMP/portfolio-data" docs/dark.html dark
+
+      - name: Render README previews
+        working-directory: scripts/portfolio
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node render_previews.mjs ../../docs
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git diff --quiet README.md || {
-            git add README.md
-            git commit -m "stats: $(date -u +%Y-%m-%d) | update commit, PR and repo counts"
+          rm -rf scripts/portfolio/node_modules
+          git add README.md docs
+          git diff --cached --quiet || {
+            git commit -m "stats: $(date -u +%Y-%m-%d) | update counts and rebuild portfolio page"
+            git pull --rebase origin main
             git push
           }
+
+  deploy-pages:
+    needs: update-stats
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # enablement turns GitHub Pages on (source: GitHub Actions) the first time.
+      # That needs a token with admin rights on the repo, so it uses STATS_TOKEN.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          token: ${{ secrets.STATS_TOKEN }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
