@@ -399,7 +399,7 @@ html = f"""<!DOCTYPE html>
       <p class="eyebrow">GitHub portfolio · @vijaybpanangi · as of {TODAY_STR} <a class="theme-link" href="__OTHER_HREF__">__OTHER_LABEL__</a></p>
       <h1>{words(len(R)).title()} repositories,<br><em>one builder.</em></h1>
     </div>
-    <p class="subtitle">Everything on the account, grouped by what it's for: <strong>{words(N_LIVE)} live websites</strong>, a small <strong>education and publishing business</strong>, products <strong>in development</strong>, and the <strong>career</strong> repos behind them, with {words(active_months)} months of commit history.</p>
+    <p class="subtitle">Everything on the account, grouped by what it's for: <strong>{words(N_LIVE)} live websites</strong>, a small <strong>education and publishing business</strong>, products <strong>in development</strong> and <strong>career</strong> repos, with {words(active_months)} months of commit history.</p>
   </header>
 
   <section class="kpis" aria-label="Headline numbers">
@@ -414,12 +414,12 @@ html = f"""<!DOCTYPE html>
   <section class="figure">
     <div class="fig-head">
       <h2><span class="fig-no">FIG. 1</span>The portfolio map</h2>
-      <p>{words(len(GROUPS)).title()} groups, {words(len(R))} repos. {FOCAL_TITLE} alone carries {R[FOCAL]['commits'] / TOTAL_C:.0%} of every commit on the account.</p>
+      <p>{FOCAL_TITLE} alone accounts for {R[FOCAL]['commits'] / TOTAL_C:.0%} of all commits.</p>
     </div>
     <div class="diagram-container">
       <svg class="diagram" viewBox="0 0 {W1} {H1}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="portfolio-map-title portfolio-map-desc">
         <title id="portfolio-map-title">vijaybpanangi's GitHub portfolio map</title>
-        <desc id="portfolio-map-desc">All 13 repositories on the vijaybpanangi account in four groups (live websites, Ezzi Clarity, in development, career and profile), each with its purpose, stack, visibility, commit and pull request counts, latest release and last push date.</desc>
+        <desc id="portfolio-map-desc">All {len(R)} repositories on the vijaybpanangi account in {words(len(GROUPS))} groups ({esc(', '.join(g[1].lower() if g[1] != 'Ezzi Clarity' else g[1] for g in GROUPS))}), each with its purpose, stack, visibility, commit and pull request counts, latest release and last push date.</desc>
         <rect width="100%" height="100%" fill="{PAPER}"/>
         {FIG1}
       </svg>
@@ -429,7 +429,7 @@ html = f"""<!DOCTYPE html>
   <section class="figure">
     <div class="fig-head">
       <h2><span class="fig-no">FIG. 2</span>Where the commits went</h2>
-      <p>Each repo has a burst of work, then it ships. Over the last eight months, {month_name(MONTHS[peak_i])} was the busiest, with {fmt(MONTH_TOT[peak_i])} commits; {busiest_repo} made {fmt(R[busiest_repo]['months'].get(MONTHS[peak_i], 0))} of them.</p>
+      <p>Over the last eight months, {month_name(MONTHS[peak_i])} was the busiest month, with {fmt(MONTH_TOT[peak_i])} commits; {busiest_repo} made {fmt(R[busiest_repo]['months'].get(MONTHS[peak_i], 0))} of them.</p>
     </div>
     <div class="diagram-container">
       <svg class="diagram" viewBox="0 0 {W2} {H2}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="commit-heatmap-title commit-heatmap-desc">
@@ -444,7 +444,7 @@ html = f"""<!DOCTYPE html>
   <section class="figure">
     <div class="fig-head">
       <h2><span class="fig-no">FIG. 3</span>The details</h2>
-      <p>The flagship, what ships most often, and the languages underneath.</p>
+      <p>Track Your App up close, then releases, languages, build speed and the sister sites.</p>
     </div>
     <div class="cards">
       <div class="card focal">
@@ -483,7 +483,7 @@ html = f"""<!DOCTYPE html>
         <ul>
           <li><b>canadiantobe</b>: first build in 21 days: 440+ commits, 548 tests, 60 pages.</li>
           <li><b>trackyourapp</b>: {fmt(R.get('trackyourapp', EMPTY)['months'].get('2026-06', 0) + R.get('trackyourapp', EMPTY)['months'].get('2026-07', 0))} commits in June and July 2026 alone.</li>
-          <li><b>ezzi-clarity-os</b>: {R.get('ezzi-clarity-os', EMPTY)['months'].get('2026-08', 0)} commits in August 2026 stood up the whole operating system.</li>
+          <li><b>ezzi-clarity-os</b>: {R.get('ezzi-clarity-os', EMPTY)['months'].get('2026-08', 0)} commits in August 2026 built the governance and records library.</li>
           <li><b>helpnearby</b>: first commit 30 Nov, launched 6 Dec, now at {R.get('helpnearby', EMPTY)['release']}.</li>
         </ul>
       </div>
@@ -496,7 +496,7 @@ html = f"""<!DOCTYPE html>
           <div><p class="d">canadiantobe.ca</p><p class="t">Canadian culture and belonging, with a sticker store</p></div>
           <div><p class="d">helpnearby.ca</p><p class="t">Everyday help near you, in English and French</p></div>
         </div>
-        <p class="foot">Plus awonderfullife.ca, the personal essay blog, which stands on its own.</p>
+        <p class="foot">awonderfullife.ca, the personal essay blog, is separate from the family.</p>
       </div>
     </div>
   </section>
