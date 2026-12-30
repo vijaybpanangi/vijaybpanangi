@@ -1,0 +1,130 @@
+{
+  "_comment": "Editorial facts for the portfolio page. Numbers come from the GitHub API each day. A repo missing here still appears, under default_group, with its GitHub description.",
+  "owner": "vijaybpanangi",
+  "focal": "trackyourapp",
+  "focal_title": "Track Your App",
+  "default_group": "WIP",
+  "groups": [
+    {
+      "tag": "LIVE",
+      "name": "Live websites",
+      "sub": "cloudflare workers · d1",
+      "repos": [
+        "trackyourapp",
+        "canadiantobe",
+        "awonderfullife",
+        "helpnearby"
+      ]
+    },
+    {
+      "tag": "BIZ",
+      "name": "Ezzi Clarity",
+      "sub": "consulting + publishing",
+      "repos": [
+        "ezziclarity",
+        "ezzi-bookshelf",
+        "ezzi-clarity-os",
+        "ezzi-clarity"
+      ]
+    },
+    {
+      "tag": "WIP",
+      "name": "In development",
+      "sub": "prototype · ios app",
+      "repos": [
+        "sunset-app",
+        "ca-in-mktplc"
+      ]
+    },
+    {
+      "tag": "ME",
+      "name": "Career & profile",
+      "sub": "personal",
+      "repos": [
+        "vijaybpanangi",
+        "ClaudeProjects",
+        "career-portfolio"
+      ]
+    }
+  ],
+  "repos": {
+    "trackyourapp": {
+      "desc": "Immigration tracker + iOS app",
+      "stack": "Next.js 16 · D1 · Auth.js · SwiftUI",
+      "live": true,
+      "sister": true
+    },
+    "canadiantobe": {
+      "desc": "Satire site + Stripe sticker store",
+      "stack": "Workers · D1 · Stripe · D3",
+      "live": true,
+      "sister": true
+    },
+    "awonderfullife": {
+      "desc": "Personal essay blog · 18 essays",
+      "stack": "Eleventy 3 · Workers · Pagefind",
+      "live": true,
+      "sister": false
+    },
+    "helpnearby": {
+      "desc": "Bilingual guide to help in Canada",
+      "stack": "Static generator · EN / FR",
+      "live": true,
+      "sister": true
+    },
+    "ezziclarity": {
+      "desc": "Trilingual site · EN / FR / AR (RTL)",
+      "stack": "HTML · CSS · Cloudflare Pages",
+      "live": true,
+      "sister": true
+    },
+    "ezzi-bookshelf": {
+      "desc": "Children's books · 3 live on KDP",
+      "stack": "Python pipeline · 7 titles",
+      "live": false,
+      "sister": false
+    },
+    "ezzi-clarity-os": {
+      "desc": "Corporate governance + records",
+      "stack": "Markdown · policies · standards",
+      "live": false,
+      "sister": false
+    },
+    "ezzi-clarity": {
+      "desc": "Business knowledge base",
+      "stack": "Markdown · strategy · curriculum",
+      "live": false,
+      "sister": false
+    },
+    "sunset-app": {
+      "desc": "Namaz · prayer times + Qibla",
+      "stack": "Swift · iOS · offline-first",
+      "live": false,
+      "sister": false
+    },
+    "ca-in-mktplc": {
+      "desc": "India–Canada B2B sourcing market",
+      "stack": "Prototype · brief v1.3",
+      "live": false,
+      "sister": false
+    },
+    "vijaybpanangi": {
+      "desc": "Profile README + stats Action",
+      "stack": "Markdown · GitHub Actions",
+      "live": false,
+      "sister": false
+    },
+    "ClaudeProjects": {
+      "desc": "Job-search agent built with Claude",
+      "stack": "Python · synced from laptop",
+      "live": false,
+      "sister": false
+    },
+    "career-portfolio": {
+      "desc": "Career knowledge base",
+      "stack": "Markdown · case studies",
+      "live": false,
+      "sister": false
+    }
+  }
+}
