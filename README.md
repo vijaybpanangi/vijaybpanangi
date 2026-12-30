@@ -158,6 +158,27 @@ Ops          →  Git · GitHub Actions · Wrangler · CI/CD
 
 <br/>
 
+### 🗺️ Portfolio map
+
+Every repository on this account, grouped by what it's for, with eight months of commit history. Code in private repos stays private; the map only shows names, purpose and activity.
+
+<p align="center">
+  <a href="https://vijaybpanangi.github.io/vijaybpanangi/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/img/portfolio-dark.png">
+      <img alt="Portfolio map: 13 repositories in four groups (live websites, Ezzi Clarity, in development, career and profile) with commits, PRs, releases and last push for each" src="docs/img/portfolio-light.png" width="100%">
+    </picture>
+  </a>
+  <br/>
+  <sub><a href="https://vijaybpanangi.github.io/vijaybpanangi/">Open the full page</a> · <a href="https://vijaybpanangi.github.io/vijaybpanangi/dark.html">dark mode</a></sub>
+</p>
+
+<br/>
+
+---
+
+<br/>
+
 ### 📈 GitHub stats
 
 <p align="center">

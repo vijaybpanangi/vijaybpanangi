@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vijaybpanangi · GitHub portfolio</title>
+  <meta name="description" content="Thirteen repositories, one builder: a map of every project on the vijaybpanangi GitHub account, with eight months of commit history.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#2d3142">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #2d3142; --color-paper-2: #393e53; --color-ink: #f5f5f5; --color-muted: #bfc0c0;
+      --color-soft: #949eb2; --color-rule: rgba(245,245,245,0.12); --color-accent: #f08a59;
+      --color-accent-tint: rgba(240,138,89,0.10); --color-link: #739fdf;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+      --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); padding: 3.5rem 2rem 3rem; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); }
+    .header { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: end; margin-bottom: 2.25rem; }
+    .header .eyebrow { margin-bottom: 0.9rem; }
+    h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 3.4vw + 1rem, 3.6rem); letter-spacing: -0.025em; line-height: 1.02; }
+    h1 em { font-style: italic; color: var(--color-accent); }
+    .subtitle { font-size: 0.98rem; line-height: 1.6; color: var(--color-muted); max-width: 46ch; }
+    .subtitle strong { color: var(--color-ink); font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--color-ink); border-bottom: 1px solid var(--color-rule); margin-bottom: 3rem; }
+    .kpi { padding: 1.1rem 1.1rem 1.2rem; border-left: 1px solid var(--color-rule); }
+    .kpi:first-child { border-left: none; padding-left: 0; }
+    .kpi .num { font-family: var(--font-serif); font-size: 2.6rem; line-height: 1; letter-spacing: -0.02em; margin: 0.55rem 0 0.4rem; }
+    .kpi .num.accent { color: var(--color-accent); }
+    .kpi .note { font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-soft); }
+    .figure { margin-bottom: 3.25rem; }
+    .fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; border-bottom: 1px solid var(--color-rule); padding-bottom: 0.75rem; margin-bottom: 0.5rem; }
+    .fig-head h2 { font-family: var(--font-serif); font-weight: 400; font-size: 1.75rem; letter-spacing: -0.015em; }
+    .fig-head h2 .fig-no { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--color-muted); vertical-align: middle; margin-right: 0.75rem; }
+    .fig-head p { font-family: var(--font-serif); font-style: italic; color: var(--color-muted); font-size: 1.02rem; max-width: 56ch; text-align: right; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg.diagram { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg.diagram { min-width: 0; } }
+    .cards { display: grid; grid-template-columns: 1.25fr 1fr 0.9fr; gap: 1rem; }
+    .cards.two { grid-template-columns: 0.9fr 1.35fr; margin-top: 1rem; }
+    .card { background: #393e53; border: 1px solid var(--color-rule); border-radius: 6px; padding: 1.25rem 1.35rem; }
+    .card.focal { border-color: var(--color-accent); border-left: 3px solid var(--color-accent); }
+    .card .eyebrow { margin-bottom: 0.6rem; }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; padding-bottom: 0.85rem; border-bottom: 1px solid rgba(245,245,245,0.08); }
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.coral { background: var(--color-accent); } .card-dot.ink { background: var(--color-ink); }
+    .card-dot.link { background: var(--color-link); } .card-dot.muted { background: var(--color-muted); }
+    .card h3 { font-size: 0.9rem; font-weight: 600; letter-spacing: -0.005em; }
+    .card ul { list-style: none; color: var(--color-muted); font-size: 0.82rem; line-height: 1.55; }
+    .card li { margin-bottom: 0.35rem; padding-left: 0.9rem; position: relative; }
+    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(245,245,245,0.25); font-size: 0.75rem; }
+    .card li b { color: var(--color-ink); font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+    .stats div { border-left: 1px solid var(--color-rule); padding-left: 0.6rem; }
+    .stats div:first-child { border-left: none; padding-left: 0; }
+    .stats .n { font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.05; color: var(--color-accent); }
+    .stats .l { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+    .lbar { display: grid; grid-template-columns: 7.5rem 1fr 2rem; align-items: center; gap: 0.6rem; margin-bottom: 0.42rem; font-size: 0.78rem; }
+    .lname { font-family: var(--font-mono); color: var(--color-ink); font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ltrack { height: 6px; background: rgba(245,245,245,0.07); border-radius: 3px; overflow: hidden; }
+    .ltrack span { display: block; height: 100%; background: rgba(245,245,245,0.62); border-radius: 3px; }
+    .ltrack span.hot { background: var(--color-accent); }
+    .lval { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-muted); text-align: right; }
+    .card .foot { font-family: var(--font-mono); font-size: 0.66rem; color: var(--color-soft); margin-top: 0.8rem; }
+    .family { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+    .family div { border: 1px solid var(--color-rule); border-radius: 4px; padding: 0.7rem 0.75rem; }
+    .family .d { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-link); margin-bottom: 0.3rem; }
+    .family .t { font-size: 0.76rem; color: var(--color-muted); line-height: 1.45; }
+    .theme-link { margin-left: 1rem; color: var(--color-link); text-decoration: none; border: 1px solid var(--color-rule); border-radius: 3px; padding: 0.15rem 0.45rem; }
+    .theme-link:hover { border-color: var(--color-link); }
+    .footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(245,245,245,0.10); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--color-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    @media (max-width: 900px) {
+      .header, .cards, .cards.two { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(3, 1fr); }
+      .kpi:nth-child(4) { border-left: none; padding-left: 0; }
+      .fig-head { flex-direction: column; } .fig-head p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div>
+      <p class="eyebrow">GitHub portfolio · @vijaybpanangi · as of 30 Dec 2026 <a class="theme-link" href="index.html">☀ Light</a></p>
+      <h1>Thirteen repositories,<br><em>one builder.</em></h1>
+    </div>
+    <p class="subtitle">Everything on the account, grouped by what it's for: <strong>five live websites</strong>, a small <strong>education and publishing business</strong>, two products <strong>in development</strong>, and the <strong>career</strong> repos behind them, with eight months of commit history.</p>
+  </header>
+
+  <section class="kpis" aria-label="Headline numbers">
+    <div class="kpi"><p class="eyebrow">Repositories</p><p class="num">13</p><p class="note">3 public · 10 private</p></div>
+    <div class="kpi"><p class="eyebrow">Commits</p><p class="num">3,277</p><p class="note">default branches</p></div>
+    <div class="kpi"><p class="eyebrow">Pull requests</p><p class="num">816</p><p class="note">opened, all states</p></div>
+    <div class="kpi"><p class="eyebrow">Releases</p><p class="num">122</p><p class="note">across 7 repos</p></div>
+    <div class="kpi"><p class="eyebrow">Live sites</p><p class="num accent">5</p><p class="note">all on Cloudflare</p></div>
+    <div class="kpi"><p class="eyebrow">Active months</p><p class="num">8</p><p class="note">May → Dec 2026</p></div>
+  </section>
+
+  <section class="figure">
+    <div class="fig-head">
+      <h2><span class="fig-no">FIG. 1</span>The portfolio map</h2>
+      <p>Four groups, thirteen repos. Track Your App alone carries 63% of every commit on the account.</p>
+    </div>
+    <div class="diagram-container">
+      <svg class="diagram" viewBox="0 0 1280 636" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="portfolio-map-dark-title portfolio-map-dark-desc">
+        <title id="portfolio-map-dark-title">vijaybpanangi's GitHub portfolio map</title>
+        <desc id="portfolio-map-dark-desc">All 13 repositories on the vijaybpanangi account in four groups (live websites, Ezzi Clarity, in development, career and profile), each with its purpose, stack, visibility, commit and pull request counts, latest release and last push date.</desc>
+        <rect width="100%" height="100%" fill="#2d3142"/>
+        <path d="M 640 104 L 640 136" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+        <path d="M 640 136 L 186 136 Q 178 136 178 144 L 178 168" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+        <path d="M 640 136 L 1094 136 Q 1102 136 1102 144 L 1102 168" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+        <path d="M 486 136 L 486 168" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+        <path d="M 794 136 L 794 168" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+        <rect x="500" y="40" width="280" height="64" rx="6" fill="#2d3142"/>
+        <rect x="500" y="40" width="280" height="64" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.2"/>
+        <rect x="508" y="48" width="44" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+        <text x="530.0" y="57" fill="#f5f5f5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GITHUB</text>
+        <text x="640" y="70" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">@vijaybpanangi</text>
+        <text x="640" y="84" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Vijay Panangipally · Toronto</text>
+        <text x="640" y="96" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">13 repos · 3,277 commits · 816 PRs</text>
+        <g id="group-live">
+        <rect x="40" y="168" width="276" height="368" rx="6" fill="#2d3142"/>
+        <rect x="40" y="168" width="276" height="368" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <rect x="56" y="180" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+        <text x="72.0" y="189" fill="#f5f5f5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="300" y="189" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.14em">4 REPOS</text>
+        <text x="56" y="212" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">Live websites</text>
+        <text x="300" y="212" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">2,720 commits</text>
+        <text x="56" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">cloudflare workers · d1</text>
+        <text x="300" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">83% of all work</text>
+        <line x1="56" y1="240" x2="300" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <rect x="46" y="244" width="264" height="64" rx="4" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1"/>
+        <circle cx="50" cy="254" r="2.5" fill="#739fdf"/>
+        <text x="56" y="258" fill="#f08a59" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">trackyourapp</text>
+        <rect x="256" y="248" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="278.0" y="257" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <rect x="220" y="248" width="32" height="12" rx="2" fill="#739fdf" stroke="#739fdf" stroke-width="0.8"/>
+        <text x="236.0" y="257" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="56" y="272" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Immigration tracker + iOS app</text>
+        <text x="56" y="286" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Next.js 16 · D1 · Auth.js · SwiftUI</text>
+        <text x="300" y="286" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">v8.144</text>
+        <rect x="56" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="56" y="296" width="72" height="4" rx="2" fill="#f08a59" fill-opacity="1"/>
+        <text x="136" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">2,050 commits · 455 PRs</text>
+        <text x="300" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 29</text>
+        <line x1="56" y1="312" x2="300" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <circle cx="50" cy="326" r="2.5" fill="#739fdf"/>
+        <text x="56" y="330" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">canadiantobe</text>
+        <rect x="256" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="278.0" y="329" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <rect x="220" y="320" width="32" height="12" rx="2" fill="#739fdf" stroke="#739fdf" stroke-width="0.8"/>
+        <text x="236.0" y="329" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="56" y="344" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Satire site + Stripe sticker store</text>
+        <text x="56" y="358" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Workers · D1 · Stripe · D3</text>
+        <text x="300" y="358" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">v1.1.0</text>
+        <rect x="56" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="56" y="368" width="35" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="136" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">498 commits · 98 PRs</text>
+        <text x="300" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 6</text>
+        <line x1="56" y1="384" x2="300" y2="384" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="56" y="402" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">awonderfullife</text>
+        <rect x="256" y="392" width="44" height="12" rx="2" fill="transparent" stroke="rgba(115,159,223,0.60)" stroke-width="0.8"/>
+        <text x="278.0" y="401" fill="#739fdf" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PUBLIC</text>
+        <rect x="220" y="392" width="32" height="12" rx="2" fill="#739fdf" stroke="#739fdf" stroke-width="0.8"/>
+        <text x="236.0" y="401" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="56" y="416" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Personal essay blog · 18 essays</text>
+        <text x="56" y="430" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Eleventy 3 · Workers · Pagefind</text>
+        <text x="300" y="430" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">v3.7.0</text>
+        <rect x="56" y="440" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="56" y="440" width="18" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="136" y="445" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">133 commits · 69 PRs</text>
+        <text x="300" y="445" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Nov 9</text>
+        <line x1="56" y1="456" x2="300" y2="456" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <circle cx="50" cy="470" r="2.5" fill="#739fdf"/>
+        <text x="56" y="474" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">helpnearby</text>
+        <rect x="256" y="464" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="278.0" y="473" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <rect x="220" y="464" width="32" height="12" rx="2" fill="#739fdf" stroke="#739fdf" stroke-width="0.8"/>
+        <text x="236.0" y="473" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="56" y="488" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Bilingual guide to help in Canada</text>
+        <text x="56" y="502" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Static generator · EN / FR</text>
+        <text x="300" y="502" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">v1.6.0</text>
+        <rect x="56" y="512" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="56" y="512" width="10" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="136" y="517" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">39 commits · 38 PRs</text>
+        <text x="300" y="517" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 7</text>
+        </g>
+        <g id="group-biz">
+        <rect x="348" y="168" width="276" height="368" rx="6" fill="#2d3142"/>
+        <rect x="348" y="168" width="276" height="368" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <rect x="364" y="180" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+        <text x="380.0" y="189" fill="#f5f5f5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BIZ</text>
+        <text x="608" y="189" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.14em">4 REPOS</text>
+        <text x="364" y="212" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">Ezzi Clarity</text>
+        <text x="608" y="212" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">316 commits</text>
+        <text x="364" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">consulting + publishing</text>
+        <text x="608" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">10% of all work</text>
+        <line x1="364" y1="240" x2="608" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <circle cx="358" cy="254" r="2.5" fill="#739fdf"/>
+        <text x="364" y="258" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ezziclarity</text>
+        <rect x="564" y="248" width="44" height="12" rx="2" fill="transparent" stroke="rgba(115,159,223,0.60)" stroke-width="0.8"/>
+        <text x="586.0" y="257" fill="#739fdf" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PUBLIC</text>
+        <rect x="528" y="248" width="32" height="12" rx="2" fill="#739fdf" stroke="#739fdf" stroke-width="0.8"/>
+        <text x="544.0" y="257" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="364" y="272" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Trilingual site · EN / FR / AR (RTL)</text>
+        <text x="364" y="286" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">HTML · CSS · Cloudflare Pages</text>
+        <text x="608" y="286" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">v3.9.8</text>
+        <rect x="364" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="364" y="296" width="17" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="444" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">120 commits · 33 PRs</text>
+        <text x="608" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 6</text>
+        <line x1="364" y1="312" x2="608" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="364" y="330" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ezzi-bookshelf</text>
+        <rect x="564" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="586.0" y="329" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="364" y="344" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Children's books · 3 live on KDP</text>
+        <text x="364" y="358" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Python pipeline · 7 titles</text>
+        <rect x="364" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="364" y="368" width="15" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="444" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">89 commits · 27 PRs</text>
+        <text x="608" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Aug 26</text>
+        <line x1="364" y1="384" x2="608" y2="384" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="364" y="402" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ezzi-clarity-os</text>
+        <rect x="564" y="392" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="586.0" y="401" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="364" y="416" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Corporate governance + records</text>
+        <text x="364" y="430" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Markdown · policies · standards</text>
+        <text x="608" y="430" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">v1.0.0</text>
+        <rect x="364" y="440" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="364" y="440" width="15" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="444" y="445" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">88 commits · 28 PRs</text>
+        <text x="608" y="445" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Aug 4</text>
+        <line x1="364" y1="456" x2="608" y2="456" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="364" y="474" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ezzi-clarity</text>
+        <rect x="564" y="464" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="586.0" y="473" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="364" y="488" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Business knowledge base</text>
+        <text x="364" y="502" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Markdown · strategy · curriculum</text>
+        <rect x="364" y="512" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="364" y="512" width="7" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="444" y="517" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">19 commits · 0 PRs</text>
+        <text x="608" y="517" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Aug 24</text>
+        </g>
+        <g id="group-wip">
+        <rect x="656" y="168" width="276" height="224" rx="6" fill="#2d3142"/>
+        <rect x="656" y="168" width="276" height="224" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <rect x="672" y="180" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+        <text x="688.0" y="189" fill="#f5f5f5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">WIP</text>
+        <text x="916" y="189" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.14em">2 REPOS</text>
+        <text x="672" y="212" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">In development</text>
+        <text x="916" y="212" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">79 commits</text>
+        <text x="672" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">prototype · ios app</text>
+        <text x="916" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">2% of all work</text>
+        <line x1="672" y1="240" x2="916" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <text x="672" y="258" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">sunset-app</text>
+        <rect x="872" y="248" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="894.0" y="257" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="672" y="272" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Namaz · prayer times + Qibla</text>
+        <text x="672" y="286" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Swift · iOS · offline-first</text>
+        <rect x="672" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="672" y="296" width="11" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="752" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">44 commits · 3 PRs</text>
+        <text x="916" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Jul 21</text>
+        <line x1="672" y1="312" x2="916" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="672" y="330" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ca-in-mktplc</text>
+        <rect x="872" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="894.0" y="329" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="672" y="344" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">India–Canada B2B sourcing market</text>
+        <text x="672" y="358" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Prototype · brief v1.3</text>
+        <text x="916" y="358" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">v0.6.6</text>
+        <rect x="672" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="672" y="368" width="9" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="752" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">35 commits · 42 PRs</text>
+        <text x="916" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 8</text>
+        </g>
+        <g id="group-me">
+        <rect x="964" y="168" width="276" height="296" rx="6" fill="#2d3142"/>
+        <rect x="964" y="168" width="276" height="296" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1"/>
+        <rect x="980" y="180" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.40)" stroke-width="0.8"/>
+        <text x="996.0" y="189" fill="#f5f5f5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ME</text>
+        <text x="1224" y="189" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.14em">3 REPOS</text>
+        <text x="980" y="212" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">Career &amp; profile</text>
+        <text x="1224" y="212" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">162 commits</text>
+        <text x="980" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">personal</text>
+        <text x="1224" y="226" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">5% of all work</text>
+        <line x1="980" y1="240" x2="1224" y2="240" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <text x="980" y="258" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">vijaybpanangi</text>
+        <rect x="1180" y="248" width="44" height="12" rx="2" fill="transparent" stroke="rgba(115,159,223,0.60)" stroke-width="0.8"/>
+        <text x="1202.0" y="257" fill="#739fdf" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PUBLIC</text>
+        <text x="980" y="272" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Profile README + stats Action</text>
+        <text x="980" y="286" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Markdown · GitHub Actions</text>
+        <rect x="980" y="296" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="980" y="296" width="15" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="1060" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">93 commits · 1 PRs</text>
+        <text x="1224" y="301" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 30</text>
+        <line x1="980" y1="312" x2="1224" y2="312" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="980" y="330" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ClaudeProjects</text>
+        <rect x="1180" y="320" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="1202.0" y="329" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="980" y="344" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Job-search agent built with Claude</text>
+        <text x="980" y="358" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Python · synced from laptop</text>
+        <rect x="980" y="368" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="980" y="368" width="11" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="1060" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">47 commits · 22 PRs</text>
+        <text x="1224" y="373" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 29</text>
+        <line x1="980" y1="384" x2="1224" y2="384" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="980" y="402" fill="#f5f5f5" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">career-portfolio</text>
+        <rect x="1180" y="392" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="1202.0" y="401" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="980" y="416" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">Career knowledge base</text>
+        <text x="980" y="430" fill="#949eb2" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Markdown · case studies</text>
+        <rect x="980" y="440" width="72" height="4" rx="2" fill="rgba(245,245,245,0.08)"/>
+        <rect x="980" y="440" width="7" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="1060" y="445" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">22 commits · 0 PRs</text>
+        <text x="1224" y="445" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Dec 15</text>
+        </g>
+        <line x1="40" y1="576" x2="1240" y2="576" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="40" y="592" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="608" width="14" height="10" rx="2" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1"/>
+        <text x="60" y="616" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Flagship product</text>
+        <rect x="164" y="607" width="32" height="12" rx="2" fill="#739fdf" stroke="#739fdf" stroke-width="0.8"/>
+        <text x="180.0" y="616" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="202" y="616" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Serving a public domain</text>
+        <rect x="332" y="607" width="40" height="12" rx="2" fill="transparent" stroke="rgba(115,159,223,0.60)" stroke-width="0.8"/>
+        <text x="352.0" y="616" fill="#739fdf" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PUBLIC</text>
+        <rect x="376" y="607" width="44" height="12" rx="2" fill="transparent" stroke="rgba(191,192,192,0.40)" stroke-width="0.8"/>
+        <text x="398.0" y="616" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIVATE</text>
+        <text x="426" y="616" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Visibility</text>
+        <circle cx="492" cy="613" r="2.5" fill="#739fdf"/>
+        <text x="500" y="616" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Sister site (family of four)</text>
+        <rect x="644" y="611" width="40" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.7"/>
+        <text x="690" y="616" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Commits (√ scale)</text>
+        <text x="1240" y="616" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="end" font-style="italic">Right column: latest release, last push date.</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="figure">
+    <div class="fig-head">
+      <h2><span class="fig-no">FIG. 2</span>Where the commits went</h2>
+      <p>Each repo has a burst of work, then it ships. Jul was the busiest month, with 1,007 commits, and most of them went to Track Your App.</p>
+    </div>
+    <div class="diagram-container">
+      <svg class="diagram" viewBox="0 0 1280 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="commit-heatmap-dark-title commit-heatmap-dark-desc">
+        <title id="commit-heatmap-dark-title">Commits per repository per month, 2026</title>
+        <desc id="commit-heatmap-dark-desc">Heatmap of commits on each of the 13 repositories for each month from May to December 2026, with monthly totals above and repository totals to the right; Track Your App in July is the peak.</desc>
+        <rect width="100%" height="100%" fill="#2d3142"/>
+        <rect x="256" y="92" width="52" height="4" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <text x="282.0" y="88" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">110</text>
+        <text x="282.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">MAY</text>
+        <rect x="360" y="59" width="52" height="37" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <text x="386.0" y="55" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">927</text>
+        <text x="386.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">JUN</text>
+        <rect x="464" y="56" width="52" height="40" rx="2" fill="#f5f5f5" fill-opacity="0.62"/>
+        <text x="490.0" y="52" fill="#f5f5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1,007</text>
+        <text x="490.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">JUL</text>
+        <rect x="568" y="77" width="52" height="19" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <text x="594.0" y="73" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">483</text>
+        <text x="594.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">AUG</text>
+        <rect x="672" y="85" width="52" height="11" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <text x="698.0" y="81" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">285</text>
+        <text x="698.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">SEP</text>
+        <rect x="776" y="93" width="52" height="3" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <text x="802.0" y="89" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64</text>
+        <text x="802.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">OCT</text>
+        <rect x="880" y="86" width="52" height="10" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <text x="906.0" y="82" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">240</text>
+        <text x="906.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">NOV</text>
+        <rect x="984" y="90" width="52" height="6" rx="2" fill="#f5f5f5" fill-opacity="0.22"/>
+        <text x="1010.0" y="86" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">161</text>
+        <text x="1010.0" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">DEC</text>
+        <text x="220" y="94" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.14em">COMMITS / MONTH</text>
+        <line x1="232" y1="96" x2="1060" y2="96" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <text x="1088" y="116" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="start" letter-spacing="0.14em">TOTAL</text>
+        <text x="48" y="144" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">LIVE</text>
+        <text x="220" y="144" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">awonderfullife</text>
+        <rect x="232" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-05" data-value="26" x="232" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.121)"/>
+        <text x="282.0" y="144" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">26</text>
+        <rect x="336" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-06" data-value="84" x="336" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.218)"/>
+        <text x="386.0" y="144" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">84</text>
+        <rect x="440" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-07" data-value="22" x="440" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.111)"/>
+        <text x="490.0" y="144" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">22</text>
+        <rect x="544" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-08" data-value="0" x="544" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="648" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-09" data-value="0" x="648" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-10" data-value="0" x="752" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-11" data-value="1" x="856" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="906.0" y="144" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+        <rect x="960" y="128" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="awonderfullife" data-col="2026-12" data-value="0" x="960" y="128" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="1088" y="136" width="7" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1101" y="144" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">133</text>
+        <text x="48" y="172" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">BIZ</text>
+        <text x="220" y="172" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">ezziclarity</text>
+        <rect x="232" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-05" data-value="19" x="232" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.103)"/>
+        <text x="282.0" y="172" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">19</text>
+        <rect x="336" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-06" data-value="66" x="336" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.193)"/>
+        <text x="386.0" y="172" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">66</text>
+        <rect x="440" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-07" data-value="1" x="440" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="490.0" y="172" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+        <rect x="544" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-08" data-value="13" x="544" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.086)"/>
+        <text x="594.0" y="172" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">13</text>
+        <rect x="648" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-09" data-value="0" x="648" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-10" data-value="0" x="752" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-11" data-value="12" x="856" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.082)"/>
+        <text x="906.0" y="172" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">12</text>
+        <rect x="960" y="156" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezziclarity" data-col="2026-12" data-value="9" x="960" y="156" width="100" height="24" rx="2" fill="rgba(245,245,245,0.071)"/>
+        <text x="1010.0" y="172" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">9</text>
+        <rect x="1088" y="164" width="6" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1100" y="172" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">120</text>
+        <text x="48" y="200" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">LIVE</text>
+        <text x="220" y="200" fill="#f08a59" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">trackyourapp</text>
+        <rect x="232" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-05" data-value="65" x="232" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.191)"/>
+        <text x="282.0" y="200" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">65</text>
+        <rect x="336" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-06" data-value="750" x="336" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.650)"/>
+        <text x="386.0" y="200" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">750</text>
+        <rect x="440" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-07" data-value="932" data-focal="true" x="440" y="184" width="100" height="24" rx="2" fill="#f08a59" fill-opacity="0.85" stroke="#f08a59" stroke-width="1.2"/>
+        <text x="490.0" y="200" fill="#111111" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">932</text>
+        <rect x="544" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-08" data-value="75" x="544" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.206)"/>
+        <text x="594.0" y="200" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">75</text>
+        <rect x="648" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-09" data-value="34" x="648" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.138)"/>
+        <text x="698.0" y="200" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">34</text>
+        <rect x="752" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-10" data-value="2" x="752" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="802.0" y="200" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">2</text>
+        <rect x="856" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-11" data-value="168" x="856" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.308)"/>
+        <text x="906.0" y="200" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">168</text>
+        <rect x="960" y="184" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="trackyourapp" data-col="2026-12" data-value="24" x="960" y="184" width="100" height="24" rx="2" fill="rgba(245,245,245,0.116)"/>
+        <text x="1010.0" y="200" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">24</text>
+        <rect x="1088" y="192" width="108" height="8" rx="2" fill="#f08a59" fill-opacity="0.85"/>
+        <text x="1202" y="200" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">2,050</text>
+        <text x="48" y="228" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">BIZ</text>
+        <text x="220" y="228" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">ezzi-bookshelf</text>
+        <rect x="232" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-05" data-value="0" x="232" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-06" data-value="27" x="336" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
+        <text x="386.0" y="228" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">27</text>
+        <rect x="440" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-07" data-value="8" x="440" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.067)"/>
+        <text x="490.0" y="228" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">8</text>
+        <rect x="544" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-08" data-value="54" x="544" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.174)"/>
+        <text x="594.0" y="228" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">54</text>
+        <rect x="648" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-09" data-value="0" x="648" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-10" data-value="0" x="752" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-11" data-value="0" x="856" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="960" y="212" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-bookshelf" data-col="2026-12" data-value="0" x="960" y="212" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="1088" y="220" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1099" y="228" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">89</text>
+        <text x="48" y="256" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">WIP</text>
+        <text x="220" y="256" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">sunset-app</text>
+        <rect x="232" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-05" data-value="0" x="232" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-06" data-value="0" x="336" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-07" data-value="44" x="440" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.157)"/>
+        <text x="490.0" y="256" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">44</text>
+        <rect x="544" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-08" data-value="0" x="544" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="648" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-09" data-value="0" x="648" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-10" data-value="0" x="752" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-11" data-value="0" x="856" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="960" y="240" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="sunset-app" data-col="2026-12" data-value="0" x="960" y="240" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="1088" y="248" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1096" y="256" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">44</text>
+        <text x="48" y="284" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">BIZ</text>
+        <text x="220" y="284" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">ezzi-clarity-os</text>
+        <rect x="232" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-05" data-value="0" x="232" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-06" data-value="0" x="336" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-07" data-value="0" x="440" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-08" data-value="88" x="544" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.223)"/>
+        <text x="594.0" y="284" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">88</text>
+        <rect x="648" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-09" data-value="0" x="648" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-10" data-value="0" x="752" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-11" data-value="0" x="856" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="960" y="268" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity-os" data-col="2026-12" data-value="0" x="960" y="268" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="1088" y="276" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1099" y="284" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">88</text>
+        <text x="48" y="312" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">BIZ</text>
+        <text x="220" y="312" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">ezzi-clarity</text>
+        <rect x="232" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-05" data-value="0" x="232" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-06" data-value="0" x="336" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-07" data-value="0" x="440" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-08" data-value="19" x="544" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.103)"/>
+        <text x="594.0" y="312" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">19</text>
+        <rect x="648" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-09" data-value="0" x="648" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-10" data-value="0" x="752" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-11" data-value="0" x="856" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="960" y="296" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ezzi-clarity" data-col="2026-12" data-value="0" x="960" y="296" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="1088" y="304" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1096" y="312" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">19</text>
+        <text x="48" y="340" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">LIVE</text>
+        <text x="220" y="340" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">canadiantobe</text>
+        <rect x="232" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-05" data-value="0" x="232" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-06" data-value="0" x="336" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-07" data-value="0" x="440" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-08" data-value="234" x="544" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.363)"/>
+        <text x="594.0" y="340" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">234</text>
+        <rect x="648" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-09" data-value="251" x="648" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.376)"/>
+        <text x="698.0" y="340" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">251</text>
+        <rect x="752" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-10" data-value="0" x="752" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-11" data-value="9" x="856" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.071)"/>
+        <text x="906.0" y="340" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">9</text>
+        <rect x="960" y="324" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="canadiantobe" data-col="2026-12" data-value="4" x="960" y="324" width="100" height="24" rx="2" fill="rgba(245,245,245,0.060)"/>
+        <text x="1010.0" y="340" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">4</text>
+        <rect x="1088" y="332" width="26" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1120" y="340" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">498</text>
+        <text x="48" y="368" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">WIP</text>
+        <text x="220" y="368" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">ca-in-mktplc</text>
+        <rect x="232" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-05" data-value="0" x="232" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-06" data-value="0" x="336" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-07" data-value="0" x="440" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-08" data-value="0" x="544" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="648" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-09" data-value="0" x="648" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-10" data-value="27" x="752" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
+        <text x="802.0" y="368" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">27</text>
+        <rect x="856" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-11" data-value="8" x="856" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.067)"/>
+        <text x="906.0" y="368" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">8</text>
+        <rect x="960" y="352" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ca-in-mktplc" data-col="2026-12" data-value="0" x="960" y="352" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="1088" y="360" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1096" y="368" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">35</text>
+        <text x="48" y="396" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">ME</text>
+        <text x="220" y="396" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">vijaybpanangi</text>
+        <rect x="232" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-05" data-value="0" x="232" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-06" data-value="0" x="336" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-07" data-value="0" x="440" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-08" data-value="0" x="544" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="648" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-09" data-value="0" x="648" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-10" data-value="35" x="752" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.140)"/>
+        <text x="802.0" y="396" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">35</text>
+        <rect x="856" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-11" data-value="30" x="856" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.130)"/>
+        <text x="906.0" y="396" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">30</text>
+        <rect x="960" y="380" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="vijaybpanangi" data-col="2026-12" data-value="28" x="960" y="380" width="100" height="24" rx="2" fill="rgba(245,245,245,0.126)"/>
+        <text x="1010.0" y="396" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">28</text>
+        <rect x="1088" y="388" width="5" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1099" y="396" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">93</text>
+        <text x="48" y="424" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">LIVE</text>
+        <text x="220" y="424" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">helpnearby</text>
+        <rect x="232" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-05" data-value="0" x="232" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-06" data-value="0" x="336" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-07" data-value="0" x="440" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-08" data-value="0" x="544" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="648" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-09" data-value="0" x="648" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-10" data-value="0" x="752" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-11" data-value="12" x="856" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.082)"/>
+        <text x="906.0" y="424" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">12</text>
+        <rect x="960" y="408" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="helpnearby" data-col="2026-12" data-value="27" x="960" y="408" width="100" height="24" rx="2" fill="rgba(245,245,245,0.123)"/>
+        <text x="1010.0" y="424" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">27</text>
+        <rect x="1088" y="416" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1096" y="424" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">39</text>
+        <text x="48" y="452" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">ME</text>
+        <text x="220" y="452" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">career-portfolio</text>
+        <rect x="232" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-05" data-value="0" x="232" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-06" data-value="0" x="336" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-07" data-value="0" x="440" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-08" data-value="0" x="544" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="648" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-09" data-value="0" x="648" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-10" data-value="0" x="752" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-11" data-value="0" x="856" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="960" y="436" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="career-portfolio" data-col="2026-12" data-value="22" x="960" y="436" width="100" height="24" rx="2" fill="rgba(245,245,245,0.111)"/>
+        <text x="1010.0" y="452" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">22</text>
+        <rect x="1088" y="444" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1096" y="452" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">22</text>
+        <text x="48" y="480" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">ME</text>
+        <text x="220" y="480" fill="#f5f5f5" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">ClaudeProjects</text>
+        <rect x="232" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-05" data-value="0" x="232" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="336" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-06" data-value="0" x="336" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="440" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-07" data-value="0" x="440" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="544" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-08" data-value="0" x="544" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="648" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-09" data-value="0" x="648" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="752" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-10" data-value="0" x="752" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="856" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-11" data-value="0" x="856" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.025)"/>
+        <rect x="960" y="464" width="100" height="24" rx="2" fill="#2d3142"/>
+        <rect data-row="ClaudeProjects" data-col="2026-12" data-value="47" x="960" y="464" width="100" height="24" rx="2" fill="rgba(245,245,245,0.163)"/>
+        <text x="1010.0" y="480" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">47</text>
+        <rect x="1088" y="472" width="2" height="8" rx="2" fill="#f5f5f5" fill-opacity="0.55"/>
+        <text x="1096" y="480" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">47</text>
+        <line x1="40" y1="520" x2="1240" y2="520" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <text x="40" y="536" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+        <text x="40" y="560" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">LOW</text>
+        <rect x="64" y="552" width="18" height="10" rx="2" fill="rgba(245,245,245,0.06)"/>
+        <rect x="86" y="552" width="18" height="10" rx="2" fill="rgba(245,245,245,0.18)"/>
+        <rect x="108" y="552" width="18" height="10" rx="2" fill="rgba(245,245,245,0.32)"/>
+        <rect x="130" y="552" width="18" height="10" rx="2" fill="rgba(245,245,245,0.48)"/>
+        <rect x="152" y="552" width="18" height="10" rx="2" fill="rgba(245,245,245,0.65)"/>
+        <text x="176" y="560" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">HIGH</text>
+        <rect x="220" y="552" width="18" height="10" rx="2" fill="#f08a59" fill-opacity="0.85"/>
+        <text x="244" y="560" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Peak cell: trackyourapp, July · 932 commits</text>
+        <text x="1240" y="560" fill="#bfc0c0" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="end" font-style="italic">Ramp: √ scale, 1–750 commits (peak cell excluded). Rows ordered by first commit. Default branch only.</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="figure">
+    <div class="fig-head">
+      <h2><span class="fig-no">FIG. 3</span>The details</h2>
+      <p>The flagship, what ships most often, and the languages underneath.</p>
+    </div>
+    <div class="cards">
+      <div class="card focal">
+        <p class="eyebrow">Flagship</p>
+        <div class="card-header"><span class="card-dot coral"></span><h3>Track Your App · trackyourapp.ca</h3></div>
+        <div class="stats">
+          <div><p class="n">2,050</p><p class="l">commits</p></div>
+          <div><p class="n">455</p><p class="l">pull requests</p></div>
+          <div><p class="n">74</p><p class="l">releases</p></div>
+          <div><p class="n">7</p><p class="l">locales</p></div>
+        </div>
+        <ul>
+          <li>Turns the community's <b>IRCC PR Master Tracker</b> spreadsheet into a filterable tracker with stage-by-stage timings.</li>
+          <li><b>Next.js 16</b> on Cloudflare Workers, <b>D1</b> mirrored from the Google Sheet hourly, Auth.js with Google and Apple.</li>
+          <li>CRS calculator, Draw Watch alerts, processing times, seven-language guides, plus a native <b>SwiftUI</b> iOS app.</li>
+        </ul>
+        <p class="foot">latest v8.144 · last push Dec 29</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Shipping rhythm</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>Releases per repo</h3></div>
+        <div class="lbar"><span class="lname">trackyourapp</span><span class="ltrack"><span class="hot" style="width:100.0%"></span></span><span class="lval">74</span></div>
+<div class="lbar"><span class="lname">ca-in-mktplc</span><span class="ltrack"><span class="" style="width:28.4%"></span></span><span class="lval">21</span></div>
+<div class="lbar"><span class="lname">helpnearby</span><span class="ltrack"><span class="" style="width:13.5%"></span></span><span class="lval">10</span></div>
+<div class="lbar"><span class="lname">canadiantobe</span><span class="ltrack"><span class="" style="width:9.5%"></span></span><span class="lval">7</span></div>
+<div class="lbar"><span class="lname">ezziclarity</span><span class="ltrack"><span class="" style="width:9.5%"></span></span><span class="lval">7</span></div>
+<div class="lbar"><span class="lname">awonderfullife</span><span class="ltrack"><span class="" style="width:2.7%"></span></span><span class="lval">2</span></div>
+<div class="lbar"><span class="lname">ezzi-clarity-os</span><span class="ltrack"><span class="" style="width:2.0%"></span></span><span class="lval">1</span></div>
+        <p class="foot">122 tagged releases · 6 repos ship without tags</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Under the hood</p>
+        <div class="card-header"><span class="card-dot muted"></span><h3>Languages, by repos using them</h3></div>
+        <div class="lbar"><span class="lname">CSS</span><span class="ltrack"><span style="width:46.2%"></span></span><span class="lval">6</span></div>
+<div class="lbar"><span class="lname">JavaScript</span><span class="ltrack"><span style="width:46.2%"></span></span><span class="lval">6</span></div>
+<div class="lbar"><span class="lname">Python</span><span class="ltrack"><span style="width:46.2%"></span></span><span class="lval">6</span></div>
+<div class="lbar"><span class="lname">HTML</span><span class="ltrack"><span style="width:38.5%"></span></span><span class="lval">5</span></div>
+<div class="lbar"><span class="lname">TypeScript</span><span class="ltrack"><span style="width:30.8%"></span></span><span class="lval">4</span></div>
+<div class="lbar"><span class="lname">Swift</span><span class="ltrack"><span style="width:15.4%"></span></span><span class="lval">2</span></div>
+<div class="lbar"><span class="lname">Shell</span><span class="ltrack"><span style="width:15.4%"></span></span><span class="lval">2</span></div>
+<div class="lbar"><span class="lname">Makefile</span><span class="ltrack"><span style="width:7.7%"></span></span><span class="lval">1</span></div>
+<div class="lbar"><span class="lname">Nunjucks</span><span class="ltrack"><span style="width:7.7%"></span></span><span class="lval">1</span></div>
+        <p class="foot">4 repos are docs only (Markdown)</p>
+      </div>
+    </div>
+    <div class="cards two">
+      <div class="card">
+        <p class="eyebrow">Record pace</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>How fast things got built</h3></div>
+        <ul>
+          <li><b>canadiantobe</b>: first build in 21 days: 440+ commits, 548 tests, 60 pages.</li>
+          <li><b>trackyourapp</b>: 1,682 commits in June and July alone.</li>
+          <li><b>ezzi-clarity-os</b>: all 88 commits landed in August.</li>
+          <li><b>helpnearby</b>: first commit 30 Nov, launched 6 Dec, now at v1.6.0.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">The family</p>
+        <div class="card-header"><span class="card-dot link"></span><h3>Four sister sites, one owner</h3></div>
+        <div class="family">
+          <div><p class="d">trackyourapp.ca</p><p class="t">Free community tracker for immigration applicants</p></div>
+          <div><p class="d">ezziclarity.ca</p><p class="t">Educational consulting for students and employers</p></div>
+          <div><p class="d">canadiantobe.ca</p><p class="t">Canadian culture and belonging, with a sticker store</p></div>
+          <div><p class="d">helpnearby.ca</p><p class="t">Everyday help near you, in English and French</p></div>
+        </div>
+        <p class="foot">Plus awonderfullife.ca, the personal essay blog, which stands on its own.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Source · GitHub REST API, 30 Dec 2026 · default-branch commits · repo summaries from each README</span>
+    <span>Diagram Design · editorial skin · dark</span>
+  </footer>
+</div>
+</body>
+</html>
